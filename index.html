@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dra. Yuleisi Zambrano | Odonto Oral – Especialista en Rehabilitación Oral</title>
+  <meta name="description" content="Dra. Yuleisi Zambrano, Odontóloga Especialista en Rehabilitación Oral UAM. Transforma tu sonrisa con los mejores tratamientos dentales. Agenda tu cita hoy." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ===== LOADER ===== -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <div class="loader-tooth">
+        <svg viewBox="0 0 80 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M40 5C25 5 10 18 10 35C10 50 15 60 20 70C23 77 28 85 35 85C38 85 40 80 40 75C40 80 42 85 45 85C52 85 57 77 60 70C65 60 70 50 70 35C70 18 55 5 40 5Z" stroke="#C9A84C" stroke-width="3" fill="none" class="tooth-path"/>
+          <path d="M30 35 Q40 45 50 35" stroke="#C9A84C" stroke-width="2" fill="none"/>
+        </svg>
+      </div>
+      <p class="loader-text">Dra. Yuleisi Zambrano</p>
+    </div>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav id="navbar" class="navbar">
+    <div class="nav-container">
+      <a href="#inicio" class="nav-logo">
+        <span class="logo-yz">YZ</span>
+        <span class="logo-text">Odonto<span class="logo-accent"> Oral</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks" role="navigation" aria-label="Menú principal">
+        <li class="nav-drawer-header">
+          <span class="logo-yz" style="width:36px;height:36px;font-size:.9rem;">YZ</span>
+          <span style="font-family:'Playfair Display',serif;color:var(--gold);font-size:1.1rem;letter-spacing:1px;">Odonto Oral</span>
+        </li>
+        <li><a href="#inicio"      class="nav-link"><i class="fas fa-house nav-icon"></i> Inicio</a></li>
+        <li><a href="#sobre-mi"    class="nav-link"><i class="fas fa-user-doctor nav-icon"></i> Sobre mí</a></li>
+        <li><a href="#servicios"   class="nav-link"><i class="fas fa-tooth nav-icon"></i> Servicios</a></li>
+        <li><a href="#galeria"     class="nav-link"><i class="fas fa-images nav-icon"></i> Galería</a></li>
+        <li><a href="#testimonios" class="nav-link"><i class="fas fa-star nav-icon"></i> Testimonios</a></li>
+        <li><a href="#blog"        class="nav-link"><i class="fas fa-newspaper nav-icon"></i> Blog</a></li>
+        <li><a href="#cita"        class="nav-link nav-cta"><i class="fas fa-calendar-plus"></i> Agendar Cita</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Overlay del menú móvil -->
+  <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+
+  <!-- ===== HERO ===== -->
+  <section id="inicio" class="hero">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="hero-container">
+      <div class="hero-content" data-aos="fade-right">
+        <p class="hero-tag"><i class="fas fa-tooth"></i> Odonto Oral · Especialista en Rehabilitación Oral</p>
+        <h1 class="hero-title">
+          <span class="hero-name">Dra. Yuleisi<br/>Zambrano</span>
+        </h1>
+        <p class="hero-subtitle">
+          <span class="hero-highlight">Prostodoncista</span>
+        </p>
+        <p class="hero-desc">
+          Odontóloga Especialista en Rehabilitación Oral UAM — transformo sonrisas con 
+          tecnología de vanguardia, dedicación y el cuidado personalizado que mereces.
+        </p>
+        <div class="hero-badges">
+          <div class="badge"><i class="fas fa-award"></i><span>Especialista UAM</span></div>
+          <div class="badge"><i class="fas fa-star"></i><span>+500 sonrisas</span></div>
+          <div class="badge"><i class="fas fa-shield-heart"></i><span>Trato personalizado</span></div>
+        </div>
+        <div class="hero-actions">
+          <a href="#cita" class="btn btn-primary">
+            <i class="fas fa-calendar-plus"></i> Agenda tu cita
+          </a>
+          <a href="https://wa.me/573008650467" target="_blank" class="btn btn-whatsapp">
+            <i class="fab fa-whatsapp"></i> WhatsApp
+          </a>
+        </div>
+      </div>
+      <div class="hero-image-wrap" data-aos="fade-left">
+        <div class="hero-image-ring"></div>
+        <div class="hero-image-ring ring-2"></div>
+        <div class="hero-img-container">
+          <img
+            src="fotos/dra-hero.jpg"
+            alt="Dra. Yuleisi Zambrano - Odontóloga Especialista"
+            class="hero-img"
+            id="heroImg"
+            onerror="this.src='https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=600&q=80'"
+          />
+          <div class="hero-img-badge">
+            <i class="fas fa-tooth"></i>
+            <span>No te olvides<br/>de sonreír ✨</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Descubre más</span>
+      <div class="scroll-arrow"><i class="fas fa-chevron-down"></i></div>
+    </div>
+  </section>
+
+  <!-- ===== STATS ===== -->
+  <section class="stats-section">
+    <div class="stats-container">
+      <div class="stat-item" data-aos="zoom-in" data-delay="0">
+        <span class="stat-number" data-target="500">0</span><span class="stat-plus">+</span>
+        <p>Sonrisas transformadas</p>
+      </div>
+      <div class="stat-item" data-aos="zoom-in" data-delay="150">
+        <span class="stat-number" data-target="8">0</span><span class="stat-plus">+</span>
+        <p>Años de experiencia</p>
+      </div>
+      <div class="stat-item" data-aos="zoom-in" data-delay="300">
+        <span class="stat-number" data-target="15">0</span><span class="stat-plus">+</span>
+        <p>Tratamientos especializados</p>
+      </div>
+      <div class="stat-item" data-aos="zoom-in" data-delay="450">
+        <span class="stat-number" data-target="98">0</span><span class="stat-plus">%</span>
+        <p>Pacientes satisfechos</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SOBRE MÍ ===== -->
+  <section id="sobre-mi" class="about-section">
+    <div class="about-container">
+      <div class="about-image-side" data-aos="fade-right">
+        <div class="about-img-frame">
+          <img
+            src="fotos/dra-sobre-mi.png"
+            alt="Dra. Yuleisi Zambrano en consulta"
+            class="about-img"
+            onerror="this.src='https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&q=80'"
+          />
+          <div class="about-exp-badge">
+            <strong>8+</strong>
+            <span>Años de<br/>Experiencia</span>
+          </div>
+        </div>
+        <div class="about-social-card">
+          <p><i class="fab fa-instagram"></i> @dra_yuleisizambranoe</p>
+          <p><i class="fas fa-users"></i> +4,000 seguidores</p>
+          <a href="https://wa.me/573008650467" target="_blank"><i class="fab fa-whatsapp"></i> 573008650467</a>
+        </div>
+      </div>
+      <div class="about-content-side" data-aos="fade-left">
+        <p class="section-tag">Sobre mí</p>
+        <h2 class="section-title">Pasión por las<br/><span class="gold">sonrisas perfectas</span></h2>
+        <p class="about-text">
+          Soy la <strong>Dra. Yuleisi Zambrano</strong>, Odontóloga con especialización en 
+          <strong>Rehabilitación Oral por la UAM</strong>. Mi misión es devolverte la confianza 
+          a través de una sonrisa saludable y radiante.
+        </p>
+        <p class="about-text">
+          Combino tecnología de última generación con un enfoque humano y personalizado. 
+          Cada paciente es único, y cada tratamiento se diseña pensando exclusivamente en ti.
+        </p>
+        <div class="about-features">
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fas fa-graduation-cap"></i></div>
+            <div>
+              <h4>Especialista UAM</h4>
+              <p>Especialización en Rehabilitación Oral – Universidad Autónoma de Manizales</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fas fa-microscope"></i></div>
+            <div>
+              <h4>Tecnología avanzada</h4>
+              <p>Equipos de última generación para diagnóstico y tratamiento precisos</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fas fa-heart"></i></div>
+            <div>
+              <h4>Trato cálido y humano</h4>
+              <p>Te recibimos con amor, paciencia y dedicación en cada consulta</p>
+            </div>
+          </div>
+        </div>
+        <a href="#cita" class="btn btn-primary">Conoce tu plan de sonrisa</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICIOS ===== -->
+  <section id="servicios" class="services-section">
+    <div class="section-header" data-aos="fade-up">
+      <p class="section-tag">Lo que hacemos</p>
+      <h2 class="section-title">Nuestros <span class="gold">Servicios</span></h2>
+      <p class="section-desc">Tratamientos diseñados para darte la sonrisa que siempre soñaste</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card" data-aos="fade-up" data-delay="0">
+        <div class="service-icon">
+          <i class="fas fa-tooth"></i>
+        </div>
+        <h3>Rehabilitación Oral</h3>
+        <p>Restauramos la función y estética de tu boca con tratamientos integrales y personalizados.</p>
+        <a href="#cita" class="service-link">Agendar <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card featured" data-aos="fade-up" data-delay="100">
+        <div class="service-badge">⭐ Especialidad</div>
+        <div class="service-icon">
+          <i class="fas fa-wand-magic-sparkles"></i>
+        </div>
+        <h3>Microdiseño de Sonrisa</h3>
+        <p>El arte de rediseñar cada diente con precisión milimétrica. Armonía perfecta entre forma, color y proporción para una sonrisa que te identifique.</p>
+        <a href="#cita" class="service-link">Agendar <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card" data-aos="fade-up" data-delay="200">
+        <div class="service-icon">
+          <i class="fas fa-star-of-life"></i>
+        </div>
+        <h3>Carillas & Diseño de Sonrisa</h3>
+        <p>Transforma completamente tu sonrisa con carillas de porcelana o composite de alta estética.</p>
+        <a href="#cita" class="service-link">Agendar <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card" data-aos="fade-up" data-delay="200">
+        <div class="service-icon">
+          <i class="fas fa-circle-dot"></i>
+        </div>
+        <h3>Implantes Dentales</h3>
+        <p>La solución más natural y duradera para reemplazar dientes perdidos y recuperar tu sonrisa completa.</p>
+        <a href="#cita" class="service-link">Agendar <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card" data-aos="fade-up" data-delay="0">
+        <div class="service-icon">
+          <i class="fas fa-wand-magic-sparkles"></i>
+        </div>
+        <h3>Blanqueamiento Dental</h3>
+        <p>Dientes radiantes en una sola sesión con nuestro sistema de blanqueamiento profesional.</p>
+        <a href="#cita" class="service-link">Agendar <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card" data-aos="fade-up" data-delay="100">
+        <div class="service-icon">
+          <i class="fas fa-shield-heart"></i>
+        </div>
+        <h3>Prótesis Dentales</h3>
+        <p>Coronas, puentes y prótesis totales con materiales de primer nivel y resultado natural.</p>
+        <a href="#cita" class="service-link">Agendar <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card" data-aos="fade-up" data-delay="200">
+        <div class="service-icon">
+          <i class="fas fa-child-reaching"></i>
+        </div>
+        <h3>Odontopediatría</h3>
+        <p>Cuidamos la salud bucal de los más pequeños con amor, paciencia y diversión.</p>
+        <a href="#cita" class="service-link">Agendar <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== GALERÍA / ANTES & DESPUÉS ===== -->
+  <section id="galeria" class="gallery-section">
+    <div class="section-header" data-aos="fade-up">
+      <p class="section-tag">Resultados reales</p>
+      <h2 class="section-title">Galería de <span class="gold">Sonrisas</span></h2>
+      <p class="section-desc">Casos reales, resultados extraordinarios</p>
+    </div>
+    <div class="gallery-tabs" data-aos="fade-up">
+      <button class="gallery-tab active" data-filter="all">Todos</button>
+      <button class="gallery-tab" data-filter="microdisenio">Microdiseño</button>
+      <button class="gallery-tab" data-filter="carillas">Carillas</button>
+      <button class="gallery-tab" data-filter="blanqueamiento">Blanqueamiento</button>
+      <button class="gallery-tab" data-filter="implantes">Implantes</button>
+    </div>
+    <div class="gallery-grid" id="galleryGrid">
+      <div class="gallery-item microdisenio-featured" data-category="microdisenio" data-aos="zoom-in">
+        <div class="gallery-before-after">
+          <div class="ba-label before">Antes</div>
+          <div class="ba-label after">Después</div>
+          <img src="fotos/cambio real.png" alt="Microdiseño de sonrisa resultado 1" loading="lazy"
+               onerror="this.src='https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=800&q=80'"/>
+          <div class="gallery-overlay">
+            <p><i class="fas fa-wand-magic-sparkles"></i> Microdiseño de Sonrisa</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item" data-category="microdisenio" data-aos="zoom-in" data-delay="100">
+        <div class="gallery-before-after">
+          <div class="ba-label before">Antes</div>
+          <div class="ba-label after">Después</div>
+          <img src="fotos/cambio real.png" alt="Microdiseño de sonrisa resultado 2" loading="lazy"
+               onerror="this.src='https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=800&q=80'"/>
+          <div class="gallery-overlay">
+            <p><i class="fas fa-wand-magic-sparkles"></i> Microdiseño de Sonrisa</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item" data-category="carillas" data-aos="zoom-in">
+        <div class="gallery-before-after">
+          <div class="ba-label before">Antes</div>
+          <div class="ba-label after">Después</div>
+          <img src="fotos/cambio real.png" alt="Resultado carillas 1" loading="lazy"
+               onerror="this.src='https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&q=80'"/>
+          <div class="gallery-overlay">
+            <p><i class="fas fa-tooth"></i> Carillas de porcelana</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item" data-category="blanqueamiento" data-aos="zoom-in" data-delay="100">
+        <div class="gallery-before-after">
+          <div class="ba-label before">Antes</div>
+          <div class="ba-label after">Después</div>
+          <img src="fotos/blanqueamiento1.jpg" alt="Resultado blanqueamiento" loading="lazy"
+               onerror="this.src='https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600&q=80'"/>
+          <div class="gallery-overlay">
+            <p><i class="fas fa-wand-magic-sparkles"></i> Blanqueamiento profesional</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item" data-category="implantes" data-aos="zoom-in" data-delay="200">
+        <div class="gallery-before-after">
+          <div class="ba-label before">Antes</div>
+          <div class="ba-label after">Después</div>
+          <img src="fotos/implante1.jpg" alt="Resultado implante" loading="lazy"
+               onerror="this.src='https://images.unsplash.com/photo-1579165466741-7f35e4755169?w=600&q=80'"/>
+          <div class="gallery-overlay">
+            <p><i class="fas fa-circle-dot"></i> Implante dental</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item" data-category="carillas" data-aos="zoom-in" data-delay="0">
+        <div class="gallery-before-after">
+          <div class="ba-label before">Antes</div>
+          <div class="ba-label after">Después</div>
+          <img src="fotos/cambio real.png" alt="Diseño de sonrisa" loading="lazy"
+               onerror="this.src='https://images.unsplash.com/photo-1571772996211-2f02c9727629?w=600&q=80'"/>
+          <div class="gallery-overlay">
+            <p><i class="fas fa-star-of-life"></i> Diseño de sonrisa</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item" data-category="blanqueamiento" data-aos="zoom-in" data-delay="100">
+        <div class="gallery-before-after">
+          <div class="ba-label before">Antes</div>
+          <div class="ba-label after">Después</div>
+          <img src="fotos/blanqueamiento2.jpg" alt="Tratamiento blanqueamiento" loading="lazy"
+               onerror="this.src='https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=600&q=80'"/>
+          <div class="gallery-overlay">
+            <p><i class="fas fa-wand-magic-sparkles"></i> Blanqueamiento + Carillas</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item" data-category="implantes" data-aos="zoom-in" data-delay="200">
+        <div class="gallery-before-after">
+          <div class="ba-label before">Antes</div>
+          <div class="ba-label after">Después</div>
+          <img src="fotos/implante2.jpg" alt="Rehabilitación oral" loading="lazy"
+               onerror="this.src='https://images.unsplash.com/photo-1618015357798-acd0a18b9dc7?w=600&q=80'"/>
+          <div class="gallery-overlay">
+            <p><i class="fas fa-tooth"></i> Rehabilitación oral completa</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIOS ===== -->
+  <section id="testimonios" class="testimonials-section">
+    <div class="section-header" data-aos="fade-up">
+      <p class="section-tag">Opiniones reales</p>
+      <h2 class="section-title">Lo que dicen nuestros <span class="gold">pacientes</span></h2>
+    </div>
+    <div class="testimonials-slider-wrap" data-aos="fade-up">
+      <div class="testimonials-slider" id="testimonialsSlider">
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">
+            "La Dra. Yuleisi cambió mi vida. Tenía miedo al dentista pero ella me hizo sentir 
+            completamente segura y cómoda. Mis carillas quedaron perfectas, ¡me las quiero comer!"
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">MR</div>
+            <div>
+              <h4>María Rodríguez</h4>
+              <span>Carillas de porcelana</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">
+            "Llevé a mi hijo de 6 años y la Dra. fue increíble con él. Salió feliz del consultorio 
+            y ya no le tiene miedo al dentista. Eso para mí no tiene precio."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">CG</div>
+            <div>
+              <h4>Carlos García</h4>
+              <span>Odontopediatría</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">
+            "Me hice el implante y quedé maravillada. El proceso fue muy profesional, sin dolor, 
+            y el resultado es 100% natural. La Dra. Yuleisi es una artista."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">LP</div>
+            <div>
+              <h4>Laura Peñaloza</h4>
+              <span>Implante dental</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">
+            "El blanqueamiento fue rápido, efectivo y sin sensibilidad. En una sola sesión mis 
+            dientes quedaron varios tonos más blancos. ¡Regresé para hacerme las carillas!"
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">AM</div>
+            <div>
+              <h4>Andrea Morales</h4>
+              <span>Blanqueamiento + Carillas</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">
+            "Vine por una rehabilitación oral completa y quedé sin palabras con el resultado. 
+            Muy profesional, limpia, puntual y con un consultorio hermoso. 100% recomendada."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">JT</div>
+            <div>
+              <h4>Juliana Torres</h4>
+              <span>Rehabilitación oral</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="slider-controls">
+        <button class="slider-btn prev" id="testimonialPrev"><i class="fas fa-chevron-left"></i></button>
+        <div class="slider-dots" id="sliderDots"></div>
+        <button class="slider-btn next" id="testimonialNext"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROCESO DE CITA ===== -->
+  <section class="process-section">
+    <div class="section-header" data-aos="fade-up">
+      <p class="section-tag">Fácil y rápido</p>
+      <h2 class="section-title">¿Cómo <span class="gold">agendas</span> tu cita?</h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-step" data-aos="fade-up" data-delay="0">
+        <div class="step-number">01</div>
+        <div class="step-icon"><i class="fas fa-calendar-plus"></i></div>
+        <h3>Llena el formulario</h3>
+        <p>Completa tus datos y el tipo de consulta que necesitas</p>
+      </div>
+      <div class="process-arrow"><i class="fas fa-arrow-right"></i></div>
+      <div class="process-step" data-aos="fade-up" data-delay="150">
+        <div class="step-number">02</div>
+        <div class="step-icon"><i class="fab fa-whatsapp"></i></div>
+        <h3>Te contactamos</h3>
+        <p>Nuestro equipo confirmará tu cita por WhatsApp en menos de 1 hora</p>
+      </div>
+      <div class="process-arrow"><i class="fas fa-arrow-right"></i></div>
+      <div class="process-step" data-aos="fade-up" data-delay="300">
+        <div class="step-number">03</div>
+        <div class="step-icon"><i class="fas fa-tooth"></i></div>
+        <h3>¡Ven a tu cita!</h3>
+        <p>Llega a tu hora y deja que la magia comience</p>
+      </div>
+      <div class="process-arrow"><i class="fas fa-arrow-right"></i></div>
+      <div class="process-step" data-aos="fade-up" data-delay="450">
+        <div class="step-number">04</div>
+        <div class="step-icon"><i class="fas fa-smile-beam"></i></div>
+        <h3>¡Sonríe al mundo!</h3>
+        <p>Disfruta tu nueva sonrisa y comparte tu experiencia</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== AGENDAR CITA ===== -->
+  <section id="cita" class="appointment-section">
+    <div class="appointment-container">
+      <div class="appointment-info" data-aos="fade-right">
+        <p class="section-tag">¡No esperes más!</p>
+        <h2 class="section-title">Agenda tu<br/><span class="gold">cita hoy</span></h2>
+        <p>Da el primer paso hacia la sonrisa que mereces. Estamos listos para atenderte con todo el amor y profesionalismo.</p>
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+            <div>
+              <h4>WhatsApp</h4>
+              <a href="https://wa.me/573008650467" target="_blank">+57 300 865 0467</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fab fa-instagram"></i></div>
+            <div>
+              <h4>Instagram</h4>
+              <a href="https://instagram.com/dra_yuleisizambranoe" target="_blank">@dra_yuleisizambranoe</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-location-dot"></i></div>
+            <div>
+              <h4>Ubicación</h4>
+              <a href="https://maps.google.com/?q=Cra.+16+%2319-104,+Pereira,+Risaralda,+Colombia" target="_blank">
+                Carrera 16 #19-104<br/>Pereira, Risaralda
+              </a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-clock"></i></div>
+            <div>
+              <h4>Horario de atención</h4>
+              <p>Lunes a Viernes: 8am – 6pm<br/>Sábados: 8am – 2pm</p>
+            </div>
+          </div>
+        </div>
+        <a href="https://wa.me/573008650467?text=Hola%20Dra.%20Yuleisi%2C%20quiero%20agendar%20una%20cita%20😊" 
+           target="_blank" class="btn btn-whatsapp btn-large">
+          <i class="fab fa-whatsapp"></i> Contactar por WhatsApp
+        </a>
+      </div>
+      <div class="appointment-form-wrap" data-aos="fade-left">
+        <form class="appointment-form" id="appointmentForm">
+          <h3><i class="fas fa-calendar-check"></i> Solicitar cita</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nombre">Nombre completo *</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required />
+            </div>
+            <div class="form-group">
+              <label for="telefono">Teléfono / WhatsApp *</label>
+              <input type="tel" id="telefono" name="telefono" placeholder="+57 300 000 0000" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" name="email" placeholder="tuemail@correo.com" />
+          </div>
+          <div class="form-group">
+            <label for="servicio">Servicio de interés *</label>
+            <select id="servicio" name="servicio" required>
+              <option value="" disabled selected>Selecciona un servicio</option>
+              <option value="microdisenio">✨ Microdiseño de Sonrisa</option>
+              <option value="rehabilitacion">Rehabilitación Oral</option>
+              <option value="carillas">Carillas / Diseño de Sonrisa</option>
+              <option value="implantes">Implantes Dentales</option>
+              <option value="blanqueamiento">Blanqueamiento Dental</option>
+              <option value="protesis">Prótesis Dentales</option>
+              <option value="odontopediatria">Odontopediatría</option>
+              <option value="consulta">Consulta general</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fecha">Fecha preferida</label>
+              <input type="date" id="fecha" name="fecha" />
+            </div>
+            <div class="form-group">
+              <label for="hora">Hora preferida</label>
+              <select id="hora" name="hora">
+                <option value="">Seleccionar</option>
+                <option>8:00 AM</option>
+                <option>9:00 AM</option>
+                <option>10:00 AM</option>
+                <option>11:00 AM</option>
+                <option>2:00 PM</option>
+                <option>3:00 PM</option>
+                <option>4:00 PM</option>
+                <option>5:00 PM</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="mensaje">¿Cuéntanos tu caso? (opcional)</label>
+            <textarea id="mensaje" name="mensaje" rows="3" placeholder="Describe brevemente lo que necesitas..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">
+            <i class="fas fa-paper-plane"></i> Enviar solicitud de cita
+          </button>
+          <p class="form-note">* Te contactaremos en menos de 1 hora por WhatsApp para confirmar tu cita.</p>
+        </form>
+        <div class="form-success" id="formSuccess">
+          <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+          <h3>¡Solicitud enviada!</h3>
+          <p>Recibimos tu información. La Dra. Yuleisi te contactará pronto. ¡Prepárate para transformar tu sonrisa! 😊✨</p>
+          <a href="https://wa.me/573008650467" target="_blank" class="btn btn-whatsapp">
+            <i class="fab fa-whatsapp"></i> Confirmar por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BLOG ===== -->
+  <section id="blog" class="blog-section">
+    <div class="section-header" data-aos="fade-up">
+      <p class="section-tag">Aprende con nosotros</p>
+      <h2 class="section-title">Tips para tu <span class="gold">sonrisa perfecta</span></h2>
+    </div>
+    <div class="blog-grid">
+
+      <article class="blog-card" data-aos="fade-up" data-delay="0">
+        <div class="blog-image">
+          <img src="https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=600&q=80" alt="Cuidado dental" loading="lazy"/>
+          <span class="blog-category">Prevención</span>
+        </div>
+        <div class="blog-content">
+          <div class="blog-meta"><i class="fas fa-calendar"></i> 10 Oct 2024 · 3 min lectura</div>
+          <h3>5 hábitos que arruinan tus dientes sin que lo notes</h3>
+          <p>Descubre las costumbres cotidianas que están dañando tu esmalte dental y cómo corregirlas fácilmente.</p>
+          <a href="#" class="blog-link">Leer más <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="blog-card" data-aos="fade-up" data-delay="150">
+        <div class="blog-image">
+          <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=600&q=80" alt="Blanqueamiento dental" loading="lazy"/>
+          <span class="blog-category">Estética</span>
+        </div>
+        <div class="blog-content">
+          <div class="blog-meta"><i class="fas fa-calendar"></i> 5 Oct 2024 · 4 min lectura</div>
+          <h3>Blanqueamiento dental: ¿casero o profesional?</h3>
+          <p>Te explicamos las diferencias, riesgos y por qué el blanqueamiento profesional es la opción más segura y efectiva.</p>
+          <a href="#" class="blog-link">Leer más <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="blog-card" data-aos="fade-up" data-delay="300">
+        <div class="blog-image">
+          <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&q=80" alt="Carillas dentales" loading="lazy"/>
+          <span class="blog-category">Tratamientos</span>
+        </div>
+        <div class="blog-content">
+          <div class="blog-meta"><i class="fas fa-calendar"></i> 1 Oct 2024 · 5 min lectura</div>
+          <h3>Carillas de porcelana: todo lo que necesitas saber</h3>
+          <p>¿Son para ti? Descubre qué son las carillas, cuánto duran, cómo es el proceso y qué resultados puedes esperar.</p>
+          <a href="#" class="blog-link">Leer más <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===== CTA FINAL ===== -->
+  <section class="cta-section">
+    <div class="cta-container" data-aos="zoom-in">
+      <div class="cta-tooth"><i class="fas fa-tooth"></i></div>
+      <h2>¿Lista para <span>transformar tu sonrisa?</span></h2>
+      <p>No dejes para mañana la sonrisa que puedes tener hoy. Da el primer paso.</p>
+      <div class="cta-actions">
+        <a href="#cita" class="btn btn-primary btn-large">
+          <i class="fas fa-calendar-plus"></i> Agendar mi cita
+        </a>
+        <a href="https://wa.me/573008650467?text=Hola%20Dra.%20Yuleisi%2C%20quiero%20conocer%20más%20sobre%20sus%20servicios%20✨" 
+           target="_blank" class="btn btn-whatsapp btn-large">
+          <i class="fab fa-whatsapp"></i> Escríbeme por WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MAPA ===== -->
+  <section class="map-section">
+    <div class="map-header" data-aos="fade-up">
+      <p class="section-tag">¿Dónde estamos?</p>
+      <h2 class="section-title">Encuéntranos en <span class="gold">Pereira</span></h2>
+      <p class="map-address">
+        <i class="fas fa-location-dot"></i>
+        Carrera 16 #19-104, Pereira, Risaralda, Colombia
+      </p>
+      <a href="https://maps.google.com/?q=Cra.+16+%2319-104,+Pereira,+Risaralda,+Colombia"
+         target="_blank" class="btn btn-primary" style="margin-top:16px;">
+        <i class="fas fa-diamond-turn-right"></i> Cómo llegar
+      </a>
+    </div>
+    <div class="map-embed">
+      <iframe
+        title="Ubicación Odonto Oral - Dra. Yuleisi Zambrano"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3975.6!2d-75.6983!3d4.8133!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e38873eea46cf5b%3A0xe7ba14ef3e69a66!2sCra.%2016%20%2319-104%2C%20Pereira%2C%20Risaralda!5e0!3m2!1ses-419!2sco!4v1697000000000!5m2!1ses-419!2sco"
+        width="100%" height="420" style="border:0;" allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <span class="logo-yz">YZ</span>
+          <span class="logo-text">Odonto<span class="logo-accent"> Oral</span></span>
+        </div>
+        <p>Transformamos sonrisas con amor, tecnología y el más alto nivel de especialización odontológica.</p>
+        <div class="footer-social">
+          <a href="https://instagram.com/dra_yuleisizambranoe" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/573008650467" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://tiktok.com/@yuleisi_zambrano1" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="footer-links-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#sobre-mi">Sobre mí</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#testimonios">Testimonios</a></li>
+          <li><a href="#blog">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4>Servicios</h4>
+        <ul>
+          <li><a href="#cita">Rehabilitación Oral</a></li>
+          <li><a href="#cita">Carillas</a></li>
+          <li><a href="#cita">Implantes</a></li>
+          <li><a href="#cita">Blanqueamiento</a></li>
+          <li><a href="#cita">Prótesis</a></li>
+          <li><a href="#cita">Odontopediatría</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact-col">
+        <h4>Contacto</h4>
+        <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/573008650467">+57 300 865 0467</a></p>
+        <p><i class="fab fa-instagram"></i> <a href="https://instagram.com/dra_yuleisizambranoe">@dra_yuleisizambranoe</a></p>
+        <p><i class="fas fa-clock"></i> Lun–Vie: 8am–6pm | Sáb: 8am–2pm</p>
+        <p><i class="fas fa-location-dot"></i> <a href="https://maps.google.com/?q=Cra.+16+%2319-104,+Pereira,+Risaralda,+Colombia" target="_blank">Carrera 16 #19-104, Pereira, Risaralda</a></p>
+        <a href="#cita" class="btn btn-primary btn-sm" style="margin-top:12px">Agendar cita</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Dra. Yuleisi Zambrano – Odonto Oral. Todos los derechos reservados.</p>
+      <p>Hecho con <i class="fas fa-heart" style="color:#C9A84C"></i> para transformar sonrisas</p>
+    </div>
+  </footer>
+
+  <!-- ===== WHATSAPP FLOAT BUTTON ===== -->
+  <a href="https://wa.me/573008650467?text=Hola%20Dra.%20Yuleisi%2C%20quiero%20agendar%20una%20cita%20😊" 
+     target="_blank" class="whatsapp-float" aria-label="Contactar por WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+    <span class="wa-tooltip">¡Hablemos! 😊</span>
+  </a>
+
+  <!-- ===== BACK TO TOP ===== -->
+  <button class="back-to-top" id="backToTop" aria-label="Volver arriba">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>

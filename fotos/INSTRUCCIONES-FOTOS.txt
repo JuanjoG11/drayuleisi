@@ -1,0 +1,60 @@
+================================================================
+  INSTRUCCIONES PARA LAS FOTOS - Dra. Yuleisi Zambrano
+================================================================
+
+Guarda las fotos EN ESTA CARPETA con exactamente estos nombres.
+Pueden ser .jpg o .png (el sistema acepta ambas).
+
+----------------------------------------------------------------
+  FOTOS DE LA DRA. YULEISI (para el sitio principal)
+----------------------------------------------------------------
+
+  dra-hero.jpg       → Su foto principal (la mejor, con uniforme rojo)
+                       Tamaño ideal: vertical, mínimo 600x800px
+
+  dra-sobre-mi.jpg   → Foto para la sección "Sobre mí"
+                       Puede ser en el consultorio, con equipo, etc.
+                       Tamaño ideal: vertical, mínimo 500x600px
+
+----------------------------------------------------------------
+  GALERÍA DE RESULTADOS (antes/después o resultado final)
+----------------------------------------------------------------
+
+  MICRODISEÑO DE SONRISA:
+  microdisenio1.jpg  → Foto resultado microdiseño 1
+  microdisenio2.jpg  → Foto resultado microdiseño 2
+
+  CARILLAS:
+  carillas1.jpg      → Foto resultado carillas 1
+  carillas2.jpg      → Foto resultado carillas / diseño de sonrisa 2
+
+  BLANQUEAMIENTO:
+  blanqueamiento1.jpg → Foto resultado blanqueamiento 1
+  blanqueamiento2.jpg → Foto resultado blanqueamiento + carillas 2
+
+  IMPLANTES:
+  implante1.jpg      → Foto resultado implante dental 1
+  implante2.jpg      → Foto rehabilitación oral completa 2
+
+----------------------------------------------------------------
+  CONSEJOS PARA LAS FOTOS
+----------------------------------------------------------------
+
+✅ Resolución mínima recomendada: 800x600 píxeles
+✅ Formato: JPG (preferido) o PNG
+✅ Las fotos de antes/después se ven espectacular
+✅ Si no tienes foto para algún nombre, no pasa nada —
+   la web automáticamente muestra una foto de relleno
+   hasta que la reemplaces
+
+----------------------------------------------------------------
+  ORDEN DE IMPORTANCIA
+----------------------------------------------------------------
+
+  1. dra-hero.jpg      ← MUY IMPORTANTE, es lo primero que se ve
+  2. dra-sobre-mi.jpg  ← Importante para la sección "Sobre mí"
+  3. microdisenio1.jpg ← Su especialidad estrella
+  4. microdisenio2.jpg
+  5. Las demás de galería (en cualquier orden)
+
+================================================================
