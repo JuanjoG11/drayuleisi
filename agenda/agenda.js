@@ -72,6 +72,7 @@ window.addEventListener('load', () => {
     renderSvc();
     renderCalendar();
     renderPrices();
+    wizSync(); // Inicializar wizard al cargar
   }, 1500);
 });
 
@@ -83,7 +84,7 @@ function gv(name) {
   document.querySelector(`[data-view="${name}"]`).classList.add('active');
   if (name === 'history') renderHistory();
   if (name === 'home')    renderHome();
-  if (name === 'book')    { wizSync(); }
+  if (name === 'book')    { wizSync(); renderSvc(); }
 }
 
 /* ══ HOME ══ */
