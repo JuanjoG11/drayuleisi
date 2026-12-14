@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+  <title>Agendar Cita – Dra. Yuleisi Zambrano</title>
+  <meta name="description" content="Agenda tu cita con la Dra. Yuleisi Zambrano, Especialista en Rehabilitación Oral. Odonto Oral, Pereira."/>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json"/>
+  <meta name="theme-color" content="#C9A84C"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="Agenda YZ"/>
+  <link rel="apple-touch-icon" href="icons/icon-192.png"/>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <link rel="stylesheet" href="agenda.css"/>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <a href="../index.html" class="back-btn" aria-label="Volver al sitio">
+      <i class="fas fa-arrow-left"></i>
+    </a>
+    <div class="header-brand">
+      <div class="header-logo">YZ</div>
+      <div>
+        <span class="header-title">Odonto Oral</span>
+        <span class="header-sub">Dra. Yuleisi Zambrano</span>
+      </div>
+    </div>
+    <div class="header-install" id="installBtn" style="display:none">
+      <button onclick="installApp()" aria-label="Instalar app">
+        <i class="fas fa-download"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- WIZARD STEPS INDICATOR -->
+  <div class="steps-bar">
+    <div class="step-dot active" data-step="1">
+      <span class="dot-num">1</span>
+      <span class="dot-label">Servicio</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step-dot" data-step="2">
+      <span class="dot-num">2</span>
+      <span class="dot-label">Fecha</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step-dot" data-step="3">
+      <span class="dot-num">3</span>
+      <span class="dot-label">Datos</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step-dot" data-step="4">
+      <span class="dot-num">4</span>
+      <span class="dot-label">Confirmar</span>
+    </div>
+  </div>
+
+  <main class="app-main">
+
+    <!-- ══ PASO 1: ELEGIR SERVICIO ══ -->
+    <section class="wizard-step active" id="step1">
+      <div class="step-header">
+        <h2>¿Qué tratamiento<br/><span>necesitas?</span></h2>
+        <p>Selecciona el servicio de tu cita</p>
+      </div>
+
+      <div class="services-search">
+        <i class="fas fa-search"></i>
+        <input type="text" id="serviceSearch" placeholder="Buscar servicio..." autocomplete="off"/>
+      </div>
+
+      <div class="services-list" id="servicesList">
+        <!-- Se genera con JS -->
+      </div>
+
+      <div class="step-footer">
+        <button class="btn-next" id="btnStep1" disabled onclick="goToStep(2)">
+          Continuar <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ══ PASO 2: ELEGIR FECHA Y HORA ══ -->
+    <section class="wizard-step" id="step2">
+      <div class="step-header">
+        <h2>¿Cuándo quieres<br/><span>tu cita?</span></h2>
+        <p>Elige la fecha y hora que prefieres</p>
+      </div>
+
+      <div class="calendar-wrap">
+        <!-- Navegación mes -->
+        <div class="cal-nav">
+          <button class="cal-nav-btn" id="calPrev" aria-label="Mes anterior">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <h3 id="calMonthYear"></h3>
+          <button class="cal-nav-btn" id="calNext" aria-label="Mes siguiente">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+        <!-- Días de la semana -->
+        <div class="cal-weekdays">
+          <span>Dom</span><span>Lun</span><span>Mar</span>
+          <span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span>
+        </div>
+        <!-- Días del mes -->
+        <div class="cal-days" id="calDays"></div>
+      </div>
+
+      <!-- Horarios disponibles -->
+      <div class="time-slots-wrap" id="timeSlotsWrap" style="display:none">
+        <h4 class="time-slots-title">
+          <i class="fas fa-clock"></i> Horarios disponibles —
+          <span id="selectedDateLabel"></span>
+        </h4>
+        <div class="time-slots" id="timeSlots"></div>
+      </div>
+
+      <div class="step-footer two-btn">
+        <button class="btn-back" onclick="goToStep(1)">
+          <i class="fas fa-arrow-left"></i> Atrás
+        </button>
+        <button class="btn-next" id="btnStep2" disabled onclick="goToStep(3)">
+          Continuar <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ══ PASO 3: DATOS PERSONALES ══ -->
+    <section class="wizard-step" id="step3">
+      <div class="step-header">
+        <h2>Tus datos de<br/><span>contacto</span></h2>
+        <p>Para confirmar y recordarte tu cita</p>
+      </div>
+
+      <div class="form-fields">
+        <div class="field-group">
+          <label for="p_nombre"><i class="fas fa-user"></i> Nombre completo *</label>
+          <input type="text" id="p_nombre" placeholder="Tu nombre completo" autocomplete="name" required/>
+        </div>
+        <div class="field-group">
+          <label for="p_telefono"><i class="fab fa-whatsapp"></i> WhatsApp *</label>
+          <input type="tel" id="p_telefono" placeholder="+57 300 000 0000" autocomplete="tel" required/>
+        </div>
+        <div class="field-group">
+          <label for="p_email"><i class="fas fa-envelope"></i> Correo (opcional)</label>
+          <input type="email" id="p_email" placeholder="tucorreo@email.com" autocomplete="email"/>
+        </div>
+        <div class="field-group">
+          <label for="p_nota"><i class="fas fa-comment-medical"></i> Cuéntanos tu caso (opcional)</label>
+          <textarea id="p_nota" rows="3" placeholder="¿Tienes alguna molestia, pregunta o comentario especial?"></textarea>
+        </div>
+      </div>
+
+      <div class="step-footer two-btn">
+        <button class="btn-back" onclick="goToStep(2)">
+          <i class="fas fa-arrow-left"></i> Atrás
+        </button>
+        <button class="btn-next" id="btnStep3" onclick="goToStep(4)">
+          Ver resumen <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ══ PASO 4: CONFIRMACIÓN ══ -->
+    <section class="wizard-step" id="step4">
+      <div class="step-header">
+        <h2>Resumen de<br/><span>tu cita</span></h2>
+        <p>Revisa los detalles antes de confirmar</p>
+      </div>
+
+      <div class="summary-card" id="summaryCard">
+        <!-- Se genera con JS -->
+      </div>
+
+      <div class="confirm-note">
+        <i class="fas fa-info-circle"></i>
+        Al confirmar, se abrirá WhatsApp con tu cita lista para enviar. La Dra. Yuleisi la aprobará en menos de 1 hora.
+      </div>
+
+      <div class="step-footer two-btn">
+        <button class="btn-back" onclick="goToStep(3)">
+          <i class="fas fa-arrow-left"></i> Editar
+        </button>
+        <button class="btn-confirm" onclick="confirmarCita()">
+          <i class="fab fa-whatsapp"></i> Confirmar por WhatsApp
+        </button>
+      </div>
+    </section>
+
+    <!-- ══ ÉXITO ══ -->
+    <section class="wizard-step" id="stepSuccess">
+      <div class="success-wrap">
+        <div class="success-anim">
+          <div class="success-ring"></div>
+          <div class="success-icon"><i class="fas fa-check"></i></div>
+        </div>
+        <h2>¡Cita solicitada!</h2>
+        <p>Tu solicitud fue enviada a la Dra. Yuleisi por WhatsApp. Te confirmará muy pronto. 🦷✨</p>
+        <div class="success-details" id="successDetails"></div>
+        <div class="success-actions">
+          <a href="https://wa.me/573008650467" target="_blank" class="btn-confirm">
+            <i class="fab fa-whatsapp"></i> Abrir WhatsApp
+          </a>
+          <button class="btn-back" onclick="resetWizard()">
+            <i class="fas fa-calendar-plus"></i> Nueva cita
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- INSTALL TOAST -->
+  <div class="install-toast" id="installToast">
+    <div class="install-toast-inner">
+      <div class="install-icon">
+        <i class="fas fa-mobile-alt"></i>
+      </div>
+      <div>
+        <strong>Instala la app</strong>
+        <p>Agrega Odonto Oral a tu pantalla de inicio</p>
+      </div>
+      <button class="install-toast-btn" onclick="installApp()">Instalar</button>
+      <button class="install-toast-close" onclick="dismissInstall()" aria-label="Cerrar">✕</button>
+    </div>
+  </div>
+
+  <script src="agenda.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 192 192">
+  <rect width="192" height="192" rx="40" fill="#12122a"/>
+  <rect x="4" y="4" width="184" height="184" rx="37" fill="none" stroke="#C9A84C" stroke-width="3"/>
+  <text x="96" y="78" text-anchor="middle" font-family="Georgia,serif" font-size="52" font-weight="bold" fill="#C9A84C">YZ</text>
+  <path d="M60 110 Q70 90 80 100 Q90 110 96 95 Q102 80 112 92 Q122 104 130 95 Q138 86 145 100 Q148 118 142 128 Q132 148 124 155 Q118 160 112 155 Q106 150 96 145 Q86 150 80 155 Q74 160 68 155 Q60 148 50 128 Q44 118 60 110Z" fill="none" stroke="#C9A84C" stroke-width="4" stroke-linecap="round"/>
+  <path d="M78 120 Q96 132 114 120" fill="none" stroke="#C9A84C" stroke-width="3" stroke-linecap="round"/>
+</svg>

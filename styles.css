@@ -1148,6 +1148,19 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   font-size: .82rem; color: rgba(255,255,255,.4);
 }
 
+/* ---------- AGENDA PWA BUTTON ---------- */
+.btn-agenda-pwa {
+  background: linear-gradient(135deg, var(--dark) 0%, var(--dark-soft) 100%);
+  color: var(--gold) !important;
+  border: 2px solid rgba(201,168,76,.4);
+}
+.btn-agenda-pwa:hover {
+  background: linear-gradient(135deg, var(--dark-soft) 0%, #0F3460 100%);
+  border-color: var(--gold);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(201,168,76,.2);
+}
+
 /* ============================================================
    WHATSAPP FLOAT
    ============================================================ */
@@ -1187,6 +1200,40 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   border-left-color: var(--dark);
 }
 .whatsapp-float:hover .wa-tooltip { opacity: 1; }
+
+/* ============================================================
+   AGENDA FLOAT BUTTON
+   ============================================================ */
+.agenda-float {
+  position: fixed; bottom: 100px; right: 28px; z-index: 900;
+  width: 58px; height: 58px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--dark); font-size: 1.4rem;
+  box-shadow: var(--shadow-gold);
+  transition: var(--transition);
+}
+.agenda-float:hover {
+  transform: scale(1.12) translateY(-4px);
+  box-shadow: 0 12px 36px rgba(201,168,76,.6);
+}
+.agenda-tooltip {
+  position: absolute; right: 70px;
+  background: var(--dark);
+  color: var(--white);
+  padding: 6px 14px; border-radius: var(--radius-sm);
+  font-size: .82rem; font-weight: 600; white-space: nowrap;
+  opacity: 0; pointer-events: none;
+  transition: var(--transition);
+}
+.agenda-tooltip::after {
+  content: ''; position: absolute; left: 100%; top: 50%;
+  transform: translateY(-50%);
+  border: 6px solid transparent;
+  border-left-color: var(--dark);
+}
+.agenda-float:hover .agenda-tooltip { opacity: 1; }
 
 /* ============================================================
    BACK TO TOP

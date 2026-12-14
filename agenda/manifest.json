@@ -1,0 +1,25 @@
+{
+  "name": "Agenda – Dra. Yuleisi Zambrano",
+  "short_name": "Agenda YZ",
+  "description": "Agenda tu cita con la Dra. Yuleisi Zambrano – Odonto Oral, Pereira",
+  "start_url": "/agenda/",
+  "scope": "/agenda/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#12122a",
+  "theme_color": "#C9A84C",
+  "lang": "es",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Agendar cita",
+      "url": "/agenda/",
+      "description": "Agendar una nueva cita"
+    }
+  ],
+  "categories": ["health", "medical"],
+  "screenshots": []
+}
