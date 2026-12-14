@@ -2,307 +2,186 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Agenda – Dra. Yuleisi Zambrano</title>
-  <meta name="description" content="Agenda tu cita con la Dra. Yuleisi Zambrano · Odonto Oral · Pereira"/>
-  <link rel="manifest" href="manifest.json"/>
   <meta name="theme-color" content="#f7f0e8"/>
+  <link rel="manifest" href="manifest.json"/>
   <meta name="apple-mobile-web-app-capable" content="yes"/>
-  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
   <meta name="apple-mobile-web-app-title" content="Agenda YZ"/>
   <link rel="apple-touch-icon" href="icons/icon-192.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
   <link rel="stylesheet" href="agenda.css"/>
 </head>
 <body>
 
-  <!-- ══ SPLASH ══ -->
-  <div id="splash" class="splash">
-    <div class="splash-inner">
-      <div class="splash-tooth">🦷</div>
-      <h1 class="splash-name">Dra. Yuleisi Zambrano</h1>
-      <p class="splash-sub">Odonto Oral · Pereira</p>
+<!-- SPLASH -->
+<div id="splash" class="splash">
+  <div class="splash-inner">
+    <div class="splash-emoji">🦷</div>
+    <p class="splash-name">Dra. Yuleisi Zambrano</p>
+    <p class="splash-sub">Odonto Oral · Pereira</p>
+  </div>
+</div>
+
+<div class="app-wrap" id="appWrap" style="display:none">
+
+  <!-- ═══ BOTTOM NAV ═══ -->
+  <nav class="bnav">
+    <button class="bn active" data-view="home"     onclick="gv('home')">    <i class="fas fa-house"></i>              <span>Inicio</span>   </button>
+    <button class="bn"        data-view="book"     onclick="gv('book')">    <i class="fas fa-calendar-plus"></i>      <span>Agendar</span>  </button>
+    <button class="bn"        data-view="history"  onclick="gv('history')"> <i class="fas fa-clock-rotate-left"></i>  <span>Historial</span></button>
+    <button class="bn"        data-view="prices"   onclick="gv('prices')">  <i class="fas fa-list-ul"></i>            <span>Precios</span>  </button>
+  </nav>
+
+  <!-- ═══════════════════════════════
+       INICIO / DASHBOARD
+  ═══════════════════════════════ -->
+  <div class="view active" id="view-home">
+    <div class="home-hero">
+      <div class="home-hero-left">
+        <p class="hh-label" id="greetLabel">Buenos días ✨</p>
+        <h1 class="hh-title">Odonto<br/><em>Oral</em></h1>
+        <p class="hh-sub">Dra. Yuleisi Zambrano</p>
+      </div>
+      <div class="home-avatar">
+        <img src="../fotos/dra-hero.jpg" alt="Dra. Yuleisi"
+             onerror="this.style.display='none';document.getElementById('avatarFb').style.display='flex'"/>
+        <div id="avatarFb" class="avatar-fb" style="display:none">YZ</div>
+      </div>
+    </div>
+
+    <!-- Próxima cita -->
+    <div class="home-section-label">Próxima cita</div>
+    <div class="next-card" id="nextCard">
+      <div class="next-empty" id="nextEmpty">
+        <i class="fas fa-calendar-xmark"></i>
+        <span>Sin citas programadas</span>
+        <button class="chip gold" onclick="gv('book')">Agendar ahora</button>
+      </div>
+      <div class="next-info" id="nextInfo" style="display:none"></div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-box"><strong id="st1">0</strong><span>Citas</span></div>
+      <div class="stat-box"><strong id="st2">0</strong><span>Servicios</span></div>
+      <div class="stat-box"><strong id="st3">$0</strong><span>Invertido</span></div>
+    </div>
+
+    <!-- Quick actions -->
+    <div class="home-section-label">Accesos rápidos</div>
+    <div class="quick-row">
+      <button class="qbtn" onclick="gv('book')">    <i class="fas fa-calendar-plus"></i>  <span>Agendar</span>   </button>
+      <button class="qbtn" onclick="gv('history')"> <i class="fas fa-clock-rotate-left"></i><span>Historial</span> </button>
+      <button class="qbtn" onclick="gv('prices')">  <i class="fas fa-list-ul"></i>         <span>Precios</span>   </button>
+      <a      class="qbtn" href="https://wa.me/573008650467" target="_blank">
+                                                     <i class="fab fa-whatsapp"></i>        <span>WhatsApp</span>  </a>
+    </div>
+
+    <!-- Recientes -->
+    <div class="home-section-label">Últimas citas <button class="see-all" onclick="gv('history')">Ver todo</button></div>
+    <div id="recentList" class="recent-list"></div>
+
+    <div class="back-link"><a href="../index.html"><i class="fas fa-arrow-left"></i> Volver al sitio</a></div>
+  </div>
+
+  <!-- ═══════════════════════════════
+       AGENDAR – WIZARD
+  ═══════════════════════════════ -->
+  <div class="view" id="view-book">
+    <!-- Wizard top bar -->
+    <div class="wiz-bar">
+      <button class="wiz-back" id="wizBack" onclick="wizBack()"><i class="fas fa-arrow-left"></i></button>
+      <div class="wiz-prog-wrap"><div class="wiz-prog" id="wizProg"></div></div>
+      <span class="wiz-label" id="wizLabel">1 / 4</span>
+    </div>
+
+    <!-- Step 1: Servicio -->
+    <div class="wstep" id="ws1">
+      <div class="wstep-title"><h2>Elige tu <em>tratamiento</em></h2><p>Toca el servicio que necesitas</p></div>
+      <div class="wsearch"><i class="fas fa-search"></i><input id="svcQ" type="text" placeholder="Buscar…" oninput="renderSvc()"/></div>
+      <div class="svc-list" id="svcList"></div>
+      <div class="wfoot"><button class="cta" id="cta1" disabled onclick="wizGo(2)">Continuar <i class="fas fa-arrow-right"></i></button></div>
+    </div>
+
+    <!-- Step 2: Fecha -->
+    <div class="wstep" id="ws2">
+      <div class="wstep-title"><h2>Elige <em>fecha y hora</em></h2><p>Días disponibles marcados en verde</p></div>
+      <div class="cal-wrap">
+        <div class="cal-nav">
+          <button onclick="calNav(-1)"><i class="fas fa-chevron-left"></i></button>
+          <span id="calLabel"></span>
+          <button onclick="calNav(1)"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="cal-dow"><span>D</span><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span></div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+      <div id="timeWrap" style="display:none" class="time-wrap">
+        <p class="time-title"><i class="fas fa-clock"></i> Horarios — <strong id="dateLabel"></strong></p>
+        <div class="time-grid" id="timeGrid"></div>
+      </div>
+      <div class="wfoot"><button class="cta" id="cta2" disabled onclick="wizGo(3)">Continuar <i class="fas fa-arrow-right"></i></button></div>
+    </div>
+
+    <!-- Step 3: Datos -->
+    <div class="wstep" id="ws3">
+      <div class="wstep-title"><h2>Tus <em>datos</em></h2><p>Para confirmar tu cita</p></div>
+      <div class="form-stack">
+        <div class="ff"><label>Nombre completo *</label><input id="fn" type="text" placeholder="Tu nombre"/></div>
+        <div class="ff"><label>WhatsApp *</label><input id="fp" type="tel" placeholder="+57 300 000 0000"/></div>
+        <div class="ff"><label>Correo <span class="opt">opcional</span></label><input id="fe" type="email" placeholder="tucorreo@email.com"/></div>
+        <div class="ff"><label>Nota <span class="opt">opcional</span></label><textarea id="fnote" rows="2" placeholder="¿Alguna duda o molestia?"></textarea></div>
+      </div>
+      <div class="wfoot"><button class="cta" onclick="wizStep3()">Ver resumen <i class="fas fa-arrow-right"></i></button></div>
+    </div>
+
+    <!-- Step 4: Resumen -->
+    <div class="wstep" id="ws4">
+      <div class="wstep-title"><h2>¡Todo listo!<br/><em>Revisa tu cita</em></h2><p>Confirma y te abrimos WhatsApp</p></div>
+      <div class="summary-card" id="summaryCard"></div>
+      <div class="wa-note"><i class="fab fa-whatsapp"></i> Se abrirá WhatsApp con tu cita lista para enviar. La Dra. la confirma en menos de 1 hora.</div>
+      <div class="wfoot"><button class="cta green" onclick="submitCita()"><i class="fab fa-whatsapp"></i> Confirmar y enviar</button></div>
+    </div>
+
+    <!-- Success -->
+    <div class="wstep" id="wsOk">
+      <div class="ok-screen">
+        <div class="ok-circle"><i class="fas fa-check"></i></div>
+        <h2>¡Cita solicitada! 🌸</h2>
+        <p>Tu solicitud llegó a la Dra. Yuleisi.<br/>Te confirmará muy pronto.</p>
+        <div class="ok-detail" id="okDetail"></div>
+        <a href="https://wa.me/573008650467" target="_blank" class="cta green" style="display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none"><i class="fab fa-whatsapp"></i> Abrir WhatsApp</a>
+        <button class="cta-ghost" onclick="resetWiz()"><i class="fas fa-rotate-left"></i> Nueva cita</button>
+      </div>
     </div>
   </div>
 
-  <!-- ══ APP SHELL ══ -->
-  <div class="app" id="app">
-
-    <!-- BOTTOM NAV -->
-    <nav class="bottom-nav">
-      <button class="nav-item active" data-view="home" onclick="showView('home')">
-        <i class="fas fa-house-chimney"></i><span>Inicio</span>
-      </button>
-      <button class="nav-item" data-view="book" onclick="showView('book')">
-        <i class="fas fa-calendar-plus"></i><span>Agendar</span>
-      </button>
-      <button class="nav-item" data-view="history" onclick="showView('history')">
-        <i class="fas fa-clock-rotate-left"></i><span>Historial</span>
-      </button>
-      <button class="nav-item" data-view="services" onclick="showView('services')">
-        <i class="fas fa-list-ul"></i><span>Servicios</span>
-      </button>
-    </nav>
-
-    <!-- ══════════════════════════════════
-         VIEW: HOME / DASHBOARD
-    ══════════════════════════════════ -->
-    <div class="view active" id="view-home">
-
-      <!-- Header curvo -->
-      <div class="home-header">
-        <div class="home-header-bg"></div>
-        <div class="home-header-content">
-          <div class="home-greeting">
-            <div>
-              <p class="greeting-line" id="greetingLine">Bienvenida ✨</p>
-              <h2 class="greeting-name" id="greetingName">Odonto Oral</h2>
-            </div>
-            <div class="home-avatar">
-              <img src="../fotos/dra-hero.jpg" alt="Dra. Yuleisi"
-                   onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
-              <span class="avatar-fallback" style="display:none">YZ</span>
-            </div>
-          </div>
-
-          <!-- Próxima cita card -->
-          <div class="next-appt-card" id="nextApptCard">
-            <div class="next-appt-label"><i class="fas fa-sparkles"></i> Próxima cita</div>
-            <div class="next-appt-empty" id="nextApptEmpty">
-              <i class="fas fa-calendar-xmark"></i>
-              <p>No tienes citas agendadas</p>
-              <button class="btn-pill gold" onclick="showView('book')">Agendar ahora</button>
-            </div>
-            <div class="next-appt-info" id="nextApptInfo" style="display:none">
-              <!-- Se llena con JS -->
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Stats -->
-      <div class="stats-row">
-        <div class="stat-pill">
-          <i class="fas fa-calendar-check"></i>
-          <div><span id="statTotal">0</span><small>Citas</small></div>
-        </div>
-        <div class="stat-pill">
-          <i class="fas fa-tooth"></i>
-          <div><span id="statServices">0</span><small>Servicios</small></div>
-        </div>
-        <div class="stat-pill">
-          <i class="fas fa-coins"></i>
-          <div><span id="statSpent">$0</span><small>Invertido</small></div>
-        </div>
-      </div>
-
-      <!-- Accesos rápidos -->
-      <div class="section-title-row">
-        <span>Accesos rápidos</span>
-      </div>
-      <div class="quick-actions">
-        <button class="quick-card" onclick="showView('book')">
-          <div class="qc-icon gold"><i class="fas fa-calendar-plus"></i></div>
-          <span>Nueva cita</span>
-        </button>
-        <button class="quick-card" onclick="showView('history')">
-          <div class="qc-icon rose"><i class="fas fa-clock-rotate-left"></i></div>
-          <span>Historial</span>
-        </button>
-        <button class="quick-card" onclick="showView('services')">
-          <div class="qc-icon lilac"><i class="fas fa-list-ul"></i></div>
-          <span>Servicios</span>
-        </button>
-        <a class="quick-card" href="https://wa.me/573008650467" target="_blank">
-          <div class="qc-icon green"><i class="fab fa-whatsapp"></i></div>
-          <span>WhatsApp</span>
-        </a>
-      </div>
-
-      <!-- Últimas citas mini -->
-      <div class="section-title-row">
-        <span>Últimas citas</span>
-        <button class="see-all" onclick="showView('history')">Ver todo</button>
-      </div>
-      <div id="recentList" class="recent-list">
-        <div class="empty-state-mini">
-          <i class="fas fa-calendar-days"></i>
-          <p>Aún no tienes citas registradas</p>
-        </div>
-      </div>
-
-      <!-- Back link -->
-      <div class="back-to-web">
-        <a href="../index.html"><i class="fas fa-arrow-left"></i> Volver al sitio web</a>
-      </div>
+  <!-- ═══════════════════════════════
+       HISTORIAL
+  ═══════════════════════════════ -->
+  <div class="view" id="view-history">
+    <div class="view-head">
+      <h2 class="vt">Historial <em>de citas</em></h2>
+      <button class="icon-btn" onclick="clearHist()" title="Borrar historial"><i class="fas fa-trash-can"></i></button>
     </div>
+    <div class="hstats" id="hstats"></div>
+    <div class="hist-list" id="histList"></div>
+  </div>
 
-    <!-- ══════════════════════════════════
-         VIEW: AGENDAR – WIZARD
-    ══════════════════════════════════ -->
-    <div class="view" id="view-book">
+  <!-- ═══════════════════════════════
+       PRECIOS
+  ═══════════════════════════════ -->
+  <div class="view" id="view-prices">
+    <div class="view-head"><h2 class="vt">Servicios <em>& Precios</em></h2></div>
+    <div class="wsearch" style="margin:0 16px 10px"><i class="fas fa-search"></i><input type="text" placeholder="Buscar servicio…" oninput="renderPrices(this.value)"/></div>
+    <div class="price-list" id="priceList"></div>
+  </div>
 
-      <!-- Wizard header -->
-      <div class="wizard-header">
-        <button class="wizard-back-btn" id="wizardBackBtn" onclick="wizardBack()">
-          <i class="fas fa-arrow-left"></i>
-        </button>
-        <div class="wizard-progress">
-          <div class="wizard-progress-bar" id="wizardProgressBar"></div>
-        </div>
-        <span class="wizard-step-label" id="wizardStepLabel">Paso 1 de 4</span>
-      </div>
+</div><!-- /app-wrap -->
 
-      <!-- STEP 1: SERVICIO -->
-      <div class="wstep active" id="wstep1">
-        <div class="wstep-header">
-          <h2>¿Qué tratamiento<br/><em>necesitas?</em></h2>
-          <p>Toca el servicio que deseas agendar</p>
-        </div>
-        <div class="search-bar">
-          <i class="fas fa-magnifying-glass"></i>
-          <input id="svcSearch" type="text" placeholder="Buscar tratamiento…" oninput="filterServices()"/>
-        </div>
-        <div id="svcList" class="svc-list"></div>
-        <div class="wstep-footer">
-          <button class="btn-cta" id="btnW1" disabled onclick="wNext()">
-            Continuar <i class="fas fa-arrow-right"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- STEP 2: FECHA -->
-      <div class="wstep" id="wstep2">
-        <div class="wstep-header">
-          <h2>¿Cuándo quieres<br/><em>tu cita?</em></h2>
-          <p>Elige fecha y hora disponible</p>
-        </div>
-        <div class="cal-card">
-          <div class="cal-top">
-            <button class="cal-arrow" onclick="calNav(-1)"><i class="fas fa-chevron-left"></i></button>
-            <h3 id="calLabel"></h3>
-            <button class="cal-arrow" onclick="calNav(1)"><i class="fas fa-chevron-right"></i></button>
-          </div>
-          <div class="cal-dow">
-            <span>D</span><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span>
-          </div>
-          <div class="cal-grid" id="calGrid"></div>
-        </div>
-        <div id="timePicker" class="time-picker" style="display:none">
-          <p class="time-picker-title"><i class="fas fa-clock"></i> Horarios — <strong id="dateLabel"></strong></p>
-          <div class="time-grid" id="timeGrid"></div>
-        </div>
-        <div class="wstep-footer">
-          <button class="btn-cta" id="btnW2" disabled onclick="wNext()">
-            Continuar <i class="fas fa-arrow-right"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- STEP 3: DATOS -->
-      <div class="wstep" id="wstep3">
-        <div class="wstep-header">
-          <h2>Tus datos de<br/><em>contacto</em></h2>
-          <p>Para enviarte la confirmación</p>
-        </div>
-        <div class="form-elegant">
-          <div class="fe-field">
-            <label>Nombre completo</label>
-            <input id="f_name" type="text" placeholder="¿Cómo te llamas?" autocomplete="name"/>
-          </div>
-          <div class="fe-field">
-            <label>WhatsApp</label>
-            <input id="f_phone" type="tel" placeholder="+57 300 000 0000" autocomplete="tel"/>
-          </div>
-          <div class="fe-field">
-            <label>Correo <span class="opt">opcional</span></label>
-            <input id="f_email" type="email" placeholder="tucorreo@email.com" autocomplete="email"/>
-          </div>
-          <div class="fe-field">
-            <label>Cuéntanos tu caso <span class="opt">opcional</span></label>
-            <textarea id="f_note" rows="3" placeholder="¿Tienes alguna molestia o duda?"></textarea>
-          </div>
-        </div>
-        <div class="wstep-footer">
-          <button class="btn-cta" id="btnW3" onclick="wNext()">
-            Ver resumen <i class="fas fa-arrow-right"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- STEP 4: CONFIRMACIÓN -->
-      <div class="wstep" id="wstep4">
-        <div class="wstep-header">
-          <h2>¡Todo listo!<br/><em>Revisa tu cita</em></h2>
-          <p>Confirma los detalles antes de enviar</p>
-        </div>
-        <div class="confirm-card" id="confirmCard"></div>
-        <div class="wa-hint">
-          <i class="fab fa-whatsapp"></i>
-          Al confirmar se abrirá WhatsApp con un mensaje listo para enviar a la Dra. Yuleisi.
-        </div>
-        <div class="wstep-footer">
-          <button class="btn-cta green" onclick="submitCita()">
-            <i class="fab fa-whatsapp"></i> Confirmar y enviar
-          </button>
-        </div>
-      </div>
-
-      <!-- STEP SUCCESS -->
-      <div class="wstep" id="wstepOk">
-        <div class="success-screen">
-          <div class="success-blob">
-            <div class="success-check"><i class="fas fa-check"></i></div>
-          </div>
-          <h2>¡Cita solicitada!</h2>
-          <p>Tu solicitud llegó a la Dra. Yuleisi por WhatsApp. Te confirmará muy pronto. 🌸</p>
-          <div class="success-pill" id="successPill"></div>
-          <div class="success-btns">
-            <a href="https://wa.me/573008650467" target="_blank" class="btn-cta green">
-              <i class="fab fa-whatsapp"></i> Abrir WhatsApp
-            </a>
-            <button class="btn-ghost" onclick="resetWizard()">
-              <i class="fas fa-rotate-left"></i> Nueva cita
-            </button>
-          </div>
-        </div>
-      </div>
-
-    </div><!-- /view-book -->
-
-    <!-- ══════════════════════════════════
-         VIEW: HISTORIAL
-    ══════════════════════════════════ -->
-    <div class="view" id="view-history">
-      <div class="view-top">
-        <h2 class="view-title">Historial <em>de citas</em></h2>
-        <button class="icon-btn" onclick="clearHistory()" title="Limpiar historial">
-          <i class="fas fa-trash-can"></i>
-        </button>
-      </div>
-      <div class="history-stats" id="historyStats"></div>
-      <div id="historyList" class="history-list"></div>
-    </div>
-
-    <!-- ══════════════════════════════════
-         VIEW: SERVICIOS
-    ══════════════════════════════════ -->
-    <div class="view" id="view-services">
-      <div class="view-top">
-        <h2 class="view-title">Servicios <em>& Precios</em></h2>
-      </div>
-      <div class="price-search-bar">
-        <i class="fas fa-magnifying-glass"></i>
-        <input type="text" placeholder="Buscar servicio…" oninput="filterPrices(this.value)"/>
-      </div>
-      <div id="priceList" class="price-list"></div>
-    </div>
-
-  </div><!-- /app -->
-
-  <script src="agenda.js"></script>
+<script src="agenda.js"></script>
 </body>
 </html>
