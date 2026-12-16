@@ -215,12 +215,29 @@ function updateReminderPreview() {
   if (!el) return;
 
   if (!nombre || !s || !fecha || !hora) {
-    el.innerHTML = `<div class="rp-empty"><i class="fab fa-whatsapp"></i><p>Completa los datos para previsualizar el mensaje</p></div>`;
+    el.innerHTML = `<div class="rp-empty"><i class="fab fa-whatsapp"></i><p>Completa nombre, servicio, fecha y hora para previsualizar</p></div>`;
+    $('charCount') && ($('charCount').textContent = '');
     return;
   }
 
   const msg = buildWAMsg({ nombre, telefono:tel, servicio_nom:s.n, precio:s.p, fecha, hora, nota:$('nc_nota')?.value.trim() });
-  el.innerHTML = `<div class="wa-preview">${msg.replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br/>')}</div>`;
+
+  // Renderizar como burbuja de WhatsApp real
+  const ahora = new Date().toLocaleTimeString('es-CO', {hour:'2-digit', minute:'2-digit'});
+  const msgHtml = msg
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/\*([^*]+)\*/g,'<strong>$1</strong>')
+    .replace(/\n/g,'<br/>');
+
+  el.innerHTML = `
+    <div class="wa-bubble-wrap">
+      <div class="wa-bubble">
+        ${msgHtml}
+        <span class="wa-time">${ahora} ✓✓</span>
+      </div>
+    </div>`;
+
+  if ($('charCount')) $('charCount').textContent = `${msg.length} caracteres`;
 }
 
 // Listeners para actualizar preview en tiempo real

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8"/>
@@ -143,62 +143,68 @@
     <!-- ══ NUEVA CITA ══ -->
     <div class="view" id="view-nueva">
       <div class="form-page">
+
         <div class="fp-header">
-          <h3 class="fp-title"><i class="fas fa-calendar-plus"></i> Registrar nueva cita</h3>
-          <p class="fp-sub">Completa los datos del paciente y el servicio</p>
+          <div class="fp-header-ico"><i class="fas fa-calendar-plus"></i></div>
+          <div>
+            <div class="fp-title">Registrar nueva cita</div>
+            <div class="fp-sub">Completa los datos · El recordatorio WhatsApp se genera automáticamente</div>
+          </div>
         </div>
 
         <div class="fp-grid">
 
-          <!-- Paciente -->
+          <!-- PACIENTE -->
           <div class="fp-section">
-            <div class="fps-label">👤 Datos del paciente</div>
+            <div class="fps-label"><i class="fas fa-user"></i> Datos del paciente</div>
             <div class="fp-fields">
               <div class="fp-field">
-                <label>Nombre completo *</label>
-                <input id="nc_nombre" type="text" placeholder="Nombre del paciente"/>
+                <label><i class="fas fa-id-card"></i> Nombre completo <span style="color:#e57070;font-size:.7rem">*</span></label>
+                <input id="nc_nombre" type="text" placeholder="Nombre del paciente" oninput="updateReminderPreview()"/>
               </div>
               <div class="fp-field">
-                <label>WhatsApp *</label>
-                <input id="nc_tel" type="tel" placeholder="+57 300 000 0000"/>
+                <label><i class="fab fa-whatsapp"></i> WhatsApp <span style="color:#e57070;font-size:.7rem">*</span></label>
+                <input id="nc_tel" type="tel" placeholder="+57 300 000 0000" oninput="updateReminderPreview()"/>
               </div>
               <div class="fp-field">
-                <label>Correo <span class="opt">opcional</span></label>
+                <label><i class="fas fa-envelope"></i> Correo <span class="opt">opcional</span></label>
                 <input id="nc_email" type="email" placeholder="correo@email.com"/>
               </div>
             </div>
           </div>
 
-          <!-- Servicio -->
+          <!-- SERVICIO -->
           <div class="fp-section">
-            <div class="fps-label">🦷 Servicio</div>
-            <div class="fp-field">
-              <label>Selecciona el tratamiento *</label>
-              <select id="nc_svc" onchange="onSvcChange()">
-                <option value="">— Seleccionar —</option>
-              </select>
-            </div>
-            <div class="fp-field" id="nc_precio_wrap" style="display:none">
-              <label>Valor</label>
-              <div class="price-display" id="nc_precio_display"></div>
-            </div>
-            <div class="fp-field">
-              <label>Nota clínica <span class="opt">opcional</span></label>
-              <textarea id="nc_nota" rows="2" placeholder="Observaciones del caso…"></textarea>
+            <div class="fps-label"><i class="fas fa-tooth"></i> Servicio</div>
+            <div class="fp-fields">
+              <div class="fp-field">
+                <label><i class="fas fa-list-ul"></i> Tratamiento <span style="color:#e57070;font-size:.7rem">*</span></label>
+                <select id="nc_svc" onchange="onSvcChange()">
+                  <option value="">— Seleccionar —</option>
+                </select>
+              </div>
+              <div class="fp-field" id="nc_precio_wrap" style="display:none">
+                <label><i class="fas fa-coins"></i> Valor</label>
+                <div class="price-display" id="nc_precio_display"></div>
+              </div>
+              <div class="fp-field">
+                <label><i class="fas fa-stethoscope"></i> Nota clínica <span class="opt">opcional</span></label>
+                <textarea id="nc_nota" rows="3" placeholder="Observaciones, antecedentes…" oninput="updateReminderPreview()"></textarea>
+              </div>
             </div>
           </div>
 
-          <!-- Fecha y hora -->
+          <!-- FECHA Y HORA -->
           <div class="fp-section">
-            <div class="fps-label">📅 Fecha y hora</div>
+            <div class="fps-label"><i class="fas fa-calendar"></i> Fecha y hora</div>
             <div class="fp-fields">
               <div class="fp-field">
-                <label>Fecha *</label>
-                <input id="nc_fecha" type="date"/>
+                <label><i class="fas fa-calendar-day"></i> Fecha <span style="color:#e57070;font-size:.7rem">*</span></label>
+                <input id="nc_fecha" type="date" onchange="updateReminderPreview()"/>
               </div>
               <div class="fp-field">
-                <label>Hora *</label>
-                <select id="nc_hora">
+                <label><i class="fas fa-clock"></i> Hora <span style="color:#e57070;font-size:.7rem">*</span></label>
+                <select id="nc_hora" onchange="updateReminderPreview()">
                   <option value="">— Seleccionar —</option>
                   <option>8:00 AM</option><option>9:00 AM</option>
                   <option>10:00 AM</option><option>11:00 AM</option>
@@ -209,46 +215,47 @@
             </div>
           </div>
 
-          <!-- Recordatorio -->
-          <div class="fp-section fp-section-reminder">
-            <div class="fps-label">📲 Recordatorio WhatsApp</div>
-            <div class="reminder-preview" id="reminderPreview">
-              <div class="rp-empty">
-                <i class="fab fa-whatsapp"></i>
-                <p>Completa los datos para previsualizar el mensaje</p>
+          <!-- RECORDATORIO -->
+          <div class="fp-section fp-section-reminder reminder-section">
+            <div class="reminder-header">
+              <div class="rh-left">
+                <div class="rh-title"><i class="fab fa-whatsapp"></i> Recordatorio WhatsApp al paciente</div>
+              </div>
+              <span class="rchar-count" id="charCount"></span>
+            </div>
+            <div class="reminder-body">
+              <div id="reminderPreview">
+                <div class="rp-empty">
+                  <i class="fab fa-whatsapp"></i>
+                  <p>Completa nombre, servicio, fecha y hora para previsualizar</p>
+                </div>
               </div>
             </div>
-            <div class="reminder-opts">
+            <div class="reminder-footer">
               <label class="toggle-label">
                 <input type="checkbox" id="sendReminder" checked/>
                 <span class="toggle-track"></span>
-                <span>Enviar recordatorio al guardar</span>
+                <span>Enviar recordatorio al guardar la cita</span>
               </label>
             </div>
           </div>
 
-        </div><!-- /fp-grid -->
+        </div>
 
-        <div class="fp-actions">
-          <button class="btn-save" onclick="guardarCita()">
-            <i class="fas fa-floppy-disk"></i> Guardar cita
-          </button>
-          <button class="btn-save-wa" onclick="guardarYEnviar()">
-            <i class="fab fa-whatsapp"></i> Guardar y enviar WhatsApp
-          </button>
+        <div class="fp-actions" id="fpActions">
+          <button class="btn-save" onclick="guardarCita()"><i class="fas fa-floppy-disk"></i> Guardar cita</button>
+          <button class="btn-save-wa" onclick="guardarYEnviar()"><i class="fab fa-whatsapp"></i> Guardar y enviar WhatsApp</button>
+          <button class="btn-clear" onclick="nuevaCita()"><i class="fas fa-rotate-left"></i> Limpiar</button>
         </div>
 
         <div class="save-success" id="saveSuccess" style="display:none">
           <div class="ss-icon"><i class="fas fa-check-circle"></i></div>
-          <div>
-            <strong>¡Cita guardada!</strong>
-            <p id="ssMsg"></p>
-          </div>
-          <button onclick="nuevaCita()"><i class="fas fa-plus"></i> Nueva</button>
+          <div><strong>Cita guardada correctamente</strong><p id="ssMsg"></p></div>
+          <button onclick="nuevaCita()"><i class="fas fa-plus"></i> Nueva cita</button>
         </div>
+
       </div>
     </div>
-
     <!-- ══ HOY ══ -->
     <div class="view" id="view-hoy">
       <div class="view-toolbar">
