@@ -1,7 +1,7 @@
 /* ============================================================
    SERVICE WORKER – Odonto Oral Agenda PWA
    ============================================================ */
-const CACHE = 'odonto-oral-v1';
+const CACHE = 'odonto-oral-v3';
 const ASSETS = [
   './',
   './index.html',

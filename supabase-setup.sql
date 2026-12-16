@@ -23,17 +23,21 @@ CREATE TABLE IF NOT EXISTS public.citas (
 -- 2. Activar seguridad por filas
 ALTER TABLE public.citas ENABLE ROW LEVEL SECURITY;
 
--- 3. Permitir que cualquier visitante pueda insertar citas
+-- 3. Permitir INSERT público (pacientes agendando)
 CREATE POLICY "insert_publica" ON public.citas
   FOR INSERT TO anon WITH CHECK (true);
 
--- 4. Permitir leer todas las citas (para la PWA y el panel)
+-- 4. Permitir SELECT (PWA e historial)
 CREATE POLICY "select_publica" ON public.citas
   FOR SELECT TO anon USING (true);
 
--- 5. Permitir actualizar el estado (para el panel de la doctora)
+-- 5. Permitir UPDATE de estado (panel doctora)
 CREATE POLICY "update_estado" ON public.citas
   FOR UPDATE TO anon USING (true);
 
--- ✅ Listo. Verifica con:
-SELECT * FROM public.citas LIMIT 5;
+-- 6. Permitir DELETE (panel doctora)
+CREATE POLICY "delete_publica" ON public.citas
+  FOR DELETE TO anon USING (true);
+
+-- ✅ Verificar:
+SELECT * FROM public.citas ORDER BY created_at DESC LIMIT 10;

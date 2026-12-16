@@ -82,7 +82,7 @@ function toast(msg, type='ok') {
 }
 
 /* ══ LOGIN ══ */
-const PASS = 'odontoral2024';
+const PASS = 'yuleisi2026';
 
 function doLogin() {
   if ($('loginPw').value === PASS) {
@@ -247,18 +247,18 @@ function updateReminderPreview() {
 
 /* ══ CONSTRUIR MENSAJE WA ══ */
 function buildWAMsg(c) {
-  return `🦷 *Recordatorio de cita – Odonto Oral* 🦷
+  return `*Recordatorio de cita – Odonto Oral*
 
-Hola ${c.nombre} 😊, te recordamos tu cita con la *Dra. Yuleisi Zambrano*:
+Hola ${c.nombre}, te recordamos tu cita con la *Dra. Yuleisi Zambrano*:
 
-🦷 *Tratamiento:* ${c.servicio_nom}
-📅 *Fecha:* ${fmtD(c.fecha)}
-🕐 *Hora:* ${c.hora}
-💰 *Valor:* ${fmt(c.precio)}
-📍 *Dirección:* Carrera 16 #19-104, Pereira, Risaralda${c.nota ? `\n\n📋 *Nota:* ${c.nota}` : ''}
+• *Tratamiento:* ${c.servicio_nom}
+• *Fecha:* ${fmtD(c.fecha)}
+• *Hora:* ${c.hora}
+• *Valor:* ${fmt(c.precio)}
+• *Dirección:* Carrera 16 #19-104, Pereira, Risaralda${c.nota ? `\n\n• *Nota:* ${c.nota}` : ''}
 
 Por favor confirma tu asistencia respondiendo este mensaje.
-¡Te esperamos con mucho cariño! 💛
+¡Te esperamos con mucho cariño!
 
 _Odonto Oral · Dra. Yuleisi Zambrano_`;
 }
