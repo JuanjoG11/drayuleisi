@@ -193,33 +193,50 @@ function wizBack() {
 
 /* ══ STEP 1: SERVICIOS ══ */
 function renderSvc() {
-  const q = ($('svcQ')||{value:''}).value.toLowerCase().trim();
+  const q  = ($('svcQ') || {value:''}).value.toLowerCase().trim();
   const el = $('svcList');
   if (!el) return;
   el.innerHTML = '';
+
   SVC.forEach(cat => {
     const items = cat.items.filter(s => !q || s.n.toLowerCase().includes(q));
     if (!items.length) return;
-    el.innerHTML += `<div class="svc-cat">${cat.cat}</div>`;
+    const catEl = document.createElement('div');
+    catEl.className = 'svc-cat';
+    catEl.textContent = cat.cat;
+    el.appendChild(catEl);
+
     items.forEach(s => {
       const d = document.createElement('div');
-      d.className = 'svc-row' + (ws.svc?.id===s.id?' on':'');
+      d.className = 'svc-row' + (ws.svc?.id === s.id ? ' on' : '');
+      d.dataset.svcId = s.id;
       d.innerHTML = `
         <div class="svc-ico2"><i class="fas ${s.i}"></i></div>
         <div style="flex:1;min-width:0">
           <div class="svc-nm">${s.n}</div>
-          <div class="svc-pr">${fmt(s.p)}${s.note?` <span class="svc-nt">· ${s.note}</span>`:''}</div>
+          <div class="svc-pr">${fmt(s.p)}${s.note ? ` <span class="svc-nt">· ${s.note}</span>` : ''}</div>
         </div>
         <div class="svc-chk"><i class="fas fa-check"></i></div>`;
-      d.onclick = () => {
+
+      d.addEventListener('click', () => {
         ws.svc = s;
-        $('cta1').disabled = false;
-        renderSvc();
-        d.scrollIntoView({behavior:'smooth',block:'nearest'});
-      };
+        // Actualizar clases sin re-renderizar todo
+        document.querySelectorAll('.svc-row').forEach(r => r.classList.remove('on'));
+        d.classList.add('on');
+        // Habilitar botón Continuar
+        const btn = $('cta1');
+        if (btn) {
+          btn.disabled = false;
+          btn.style.opacity = '1';
+        }
+      });
       el.appendChild(d);
     });
   });
+
+  // Restaurar estado del botón
+  const btn = $('cta1');
+  if (btn) btn.disabled = !ws.svc;
 }
 
 /* ══ STEP 2: CALENDARIO ══ */
