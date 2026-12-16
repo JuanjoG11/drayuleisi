@@ -1,5 +1,39 @@
 'use strict';
 
+/* ══ SUPABASE ══ */
+const SUPA_URL = 'https://lqtyyquegjjlqfgoacse.supabase.co';
+const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxxdHl5cXVlZ2pqbHFmZ29hY3NlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0Mjc1NjQsImV4cCI6MjExMzAwMzU2NH0._QwlKhtg3W9ZZeXDEdwWcaQc5_Z_Yy3XIYdXPrBViyw';
+const SUPA_HDR = { 'apikey': SUPA_KEY, 'Authorization': 'Bearer ' + SUPA_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=representation' };
+
+async function supaInsert(data) {
+  try {
+    const r = await fetch(`${SUPA_URL}/rest/v1/citas`, {
+      method: 'POST', headers: SUPA_HDR, body: JSON.stringify(data)
+    });
+    if (!r.ok) throw new Error(await r.text());
+    return await r.json();
+  } catch(e) { console.error('Supabase insert error:', e); return null; }
+}
+
+async function supaSelect(filters = '') {
+  try {
+    const r = await fetch(`${SUPA_URL}/rest/v1/citas?order=created_at.desc${filters}`, {
+      headers: { 'apikey': SUPA_KEY, 'Authorization': 'Bearer ' + SUPA_KEY }
+    });
+    if (!r.ok) throw new Error(await r.text());
+    return await r.json();
+  } catch(e) { console.error('Supabase select error:', e); return []; }
+}
+
+async function supaUpdate(id, data) {
+  try {
+    const r = await fetch(`${SUPA_URL}/rest/v1/citas?id=eq.${id}`, {
+      method: 'PATCH', headers: SUPA_HDR, body: JSON.stringify(data)
+    });
+    return r.ok;
+  } catch(e) { return false; }
+}
+
 /* ══ DATOS ══ */
 const SVC = [
   {cat:'🧼 Higiene & Prevención',items:[
@@ -279,19 +313,53 @@ function buildSummary() {
 }
 
 /* ══ CONFIRMAR ══ */
-function submitCita() {
-  const s=ws.svc;
-  const msg=`╔══════════════════════════╗\n  🦷 *ODONTO ORAL – NUEVA CITA*\n╚══════════════════════════╝\n\nHola Dra. Yuleisi, agendo desde la app 🌸\n\n🦷 *Servicio:* ${s.n}\n💰 *Valor:* ${fmt(s.p)}${s.note?' _('+s.note+')_':''}\n\n📅 *Fecha:* ${fmtD(ws.fecha)} de ${ws.fecha.getFullYear()}\n🕐 *Hora:* ${ws.hora}\n\n👤 *Nombre:* ${ws.nombre}\n📱 *WhatsApp:* ${ws.tel}${ws.email?'\n📧 *Correo:* '+ws.email:''}${ws.nota?'\n\n💬 *Nota:* '+ws.nota:''}\n\n✅ Quedo pendiente de confirmación. ¡Gracias! 🙏`;
-  addH({ svcId:s.id, svcNom:s.n, p:s.p, ico:s.i, fechaISO:ws.fecha.toISOString(), hora:ws.hora, nombre:ws.nombre });
-  $('okDetail').innerHTML=`<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><i class="fas ${s.i}" style="color:var(--g)"></i><strong>${s.n}</strong></div><div style="color:var(--mt);font-size:.75rem">📅 ${fmtD(ws.fecha)} · ${ws.hora}</div>`;
-  // Mostrar success
-  document.querySelectorAll('.wstep').forEach(e=>e.classList.remove('on'));
+async function submitCita() {
+  const s = ws.svc;
+  const citaData = {
+    nombre:       ws.nombre,
+    telefono:     ws.tel,
+    email:        ws.email || null,
+    servicio_id:  s.id,
+    servicio_nom: s.n,
+    precio:       s.p,
+    fecha:        ws.fecha.toISOString().split('T')[0],
+    hora:         ws.hora,
+    nota:         ws.nota || null,
+    estado:       'pendiente',
+    canal:        'pwa'
+  };
+
+  // Guardar en Supabase
+  const result = await supaInsert(citaData);
+  const citaId = result?.[0]?.id;
+
+  // Guardar en localStorage como backup
+  addH({
+    svcId: s.id, svcNom: s.n, p: s.p, ico: s.i,
+    fechaISO: ws.fecha.toISOString(), hora: ws.hora,
+    nombre: ws.nombre, supaId: citaId
+  });
+
+  const msg = `╔══════════════════════════╗\n  🦷 *ODONTO ORAL – NUEVA CITA*\n╚══════════════════════════╝\n\nHola Dra. Yuleisi, agendo desde la app 🌸\n\n🦷 *Servicio:* ${s.n}\n💰 *Valor:* ${fmt(s.p)}${s.note?' _('+s.note+')_':''}\n\n📅 *Fecha:* ${fmtD(ws.fecha)} de ${ws.fecha.getFullYear()}\n🕐 *Hora:* ${ws.hora}\n\n👤 *Nombre:* ${ws.nombre}\n📱 *WhatsApp:* ${ws.tel}${ws.email?'\n📧 *Correo:* '+ws.email:''}${ws.nota?'\n\n💬 *Nota:* '+ws.nota:''}${citaId?'\n\n🔖 *ID Cita #'+citaId+'*':''}\n\n✅ Quedo pendiente de confirmación. ¡Gracias! 🙏`;
+
+  $('okDetail').innerHTML = `
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+      <i class="fas ${s.i}" style="color:var(--g)"></i>
+      <strong>${s.n}</strong>
+      ${citaId ? `<span style="margin-left:auto;font-size:.7rem;color:var(--mt)">#${citaId}</span>` : ''}
+    </div>
+    <div style="color:var(--mt);font-size:.75rem">📅 ${fmtD(ws.fecha)} · ${ws.hora}</div>
+    ${result ? '<div style="color:#4caf80;font-size:.72rem;margin-top:4px"><i class="fas fa-check-circle"></i> Guardada en el sistema</div>' : '<div style="color:#e57070;font-size:.72rem;margin-top:4px"><i class="fas fa-wifi"></i> Guardada localmente (sin conexión)</div>'}
+  `;
+
+  document.querySelectorAll('.wstep').forEach(e => e.classList.remove('on'));
   $('wsOk').classList.add('on');
-  $('wizBack').style.visibility='hidden';
-  $('wizProg').style.width='100%';
-  $('wizLabel').textContent='✓';
-  ws.step=5;
-  setTimeout(()=>window.open(`https://wa.me/573008650467?text=${encodeURIComponent(msg)}`,'_blank'),700);
+  $('wizBack').style.visibility = 'hidden';
+  $('wizProg').style.width = '100%';
+  $('wizLabel').textContent = '✓';
+  ws.step = 5;
+
+  setTimeout(() => window.open(`https://wa.me/573008650467?text=${encodeURIComponent(msg)}`, '_blank'), 700);
 }
 
 function resetWiz() {
@@ -305,26 +373,57 @@ function resetWiz() {
 }
 
 /* ══ HISTORIAL ══ */
-function renderHistory() {
-  const list=loadH();
-  const total=list.length;
-  const spent=list.reduce((a,c)=>a+(c.p||0),0);
-  const svcs=[...new Set(list.map(c=>c.svcId))].length;
-  $('hstats').innerHTML=`
+async function renderHistory() {
+  const el = $('histList');
+  el.innerHTML = `<div style="text-align:center;padding:24px;color:var(--mt);font-size:.82rem"><i class="fas fa-circle-notch fa-spin" style="color:var(--g)"></i> Cargando...</div>`;
+
+  // Intentar cargar desde Supabase
+  let list = await supaSelect();
+
+  // Si falla, usar localStorage
+  if (!list || !list.length) list = loadH().map(c => ({
+    id: c.id, servicio_nom: c.svcNom, precio: c.p,
+    fecha: c.fechaISO ? c.fechaISO.split('T')[0] : null,
+    hora: c.hora, nombre: c.nombre, estado: 'pendiente',
+    servicio_id: c.svcId
+  }));
+
+  const total = list.length;
+  const spent = list.reduce((a,c) => a + (c.precio||0), 0);
+  const svcs  = [...new Set(list.map(c => c.servicio_id))].length;
+
+  $('hstats').innerHTML = `
     <div class="hs"><strong>${total}</strong><span>Total citas</span></div>
     <div class="hs"><strong>${svcs}</strong><span>Servicios</span></div>
     <div class="hs"><strong style="font-size:.82rem">${fmt(spent)}</strong><span>Invertido</span></div>`;
-  const el=$('histList');
-  if (!list.length){
-    el.innerHTML=`<div class="empty-state"><i class="fas fa-calendar-xmark"></i><h3>Sin historial</h3><p>Cuando agendes aparecerá aquí.</p></div>`;
+
+  if (!list.length) {
+    el.innerHTML = `<div class="empty-state"><i class="fas fa-calendar-xmark"></i><h3>Sin historial</h3><p>Cuando agendes aparecerá aquí.</p></div>`;
     return;
   }
-  el.innerHTML=list.map(c=>`
-    <div class="hi">
-      <div class="hi-ico"><i class="fas ${c.ico||'fa-tooth'}"></i></div>
-      <div style="flex:1;min-width:0"><div class="hi-svc">${c.svcNom}</div><div class="hi-date">${c.fechaISO?fmtDs(new Date(c.fechaISO)):'Pendiente'}${c.hora?' · '+c.hora:''}${c.nombre?' · '+c.nombre:''}</div></div>
-      <div class="hi-price">${fmt(c.p)}</div>
-    </div>`).join('');
+
+  const estadoColor = { pendiente:'#f0a500', confirmada:'#4caf80', completada:'#4caf80', cancelada:'#e57070' };
+  const estadoLabel = { pendiente:'Pendiente', confirmada:'Confirmada ✓', completada:'Completada ✓', cancelada:'Cancelada' };
+  const svcItem = id => SVC.flatMap(c=>c.items).find(s=>s.id===id);
+
+  el.innerHTML = list.map(c => {
+    const svc = svcItem(c.servicio_id);
+    const ico = svc?.i || 'fa-tooth';
+    const fechaStr = c.fecha ? fmtDs(new Date(c.fecha + 'T12:00:00')) : 'Pendiente';
+    const est = c.estado || 'pendiente';
+    return `
+      <div class="hi">
+        <div class="hi-ico"><i class="fas ${ico}"></i></div>
+        <div style="flex:1;min-width:0">
+          <div class="hi-svc">${c.servicio_nom}</div>
+          <div class="hi-date">${fechaStr}${c.hora?' · '+c.hora:''}${c.nombre?' · '+c.nombre:''}</div>
+          <div style="margin-top:3px">
+            <span style="font-size:.68rem;font-weight:700;color:${estadoColor[est]};background:${estadoColor[est]}18;padding:2px 8px;border-radius:999px">${estadoLabel[est]||est}</span>
+          </div>
+        </div>
+        <div class="hi-price">${fmt(c.precio)}</div>
+      </div>`;
+  }).join('');
 }
 
 /* ══ PRECIOS ══ */
