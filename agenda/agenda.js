@@ -113,12 +113,16 @@ window.addEventListener('load', () => {
 /* ══ VISTAS ══ */
 function gv(name) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  // bottom nav
   document.querySelectorAll('.bn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll(`[data-view="${name}"]`).forEach(el => el.classList.add('active'));
   $('view-' + name).classList.add('active');
-  document.querySelector(`[data-view="${name}"]`).classList.add('active');
   if (name === 'history') renderHistory();
   if (name === 'home')    renderHome();
   if (name === 'book')    { wizSync(); renderSvc(); }
+  // scroll arriba
+  const ma = document.getElementById('mainArea');
+  if (ma) ma.scrollTo({top:0, behavior:'smooth'});
 }
 
 /* ══ HOME ══ */
@@ -444,7 +448,7 @@ async function renderHistory() {
 }
 
 /* ══ PRECIOS ══ */
-function renderPrices(q='') {
+function filterSvc() { renderSvc(); }
   const el=$('priceList'); if(!el)return;
   el.innerHTML='';
   const qr=q.toLowerCase().trim();
