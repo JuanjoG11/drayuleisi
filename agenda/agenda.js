@@ -247,7 +247,7 @@ function updateReminderPreview() {
 
 /* ══ CONSTRUIR MENSAJE WA ══ */
 function buildWAMsg(c) {
-  return `✨ *Recordatorio de cita – Odonto Oral* ✨
+  return `🦷 *Recordatorio de cita – Odonto Oral* 🦷
 
 Hola ${c.nombre} 😊, te recordamos tu cita con la *Dra. Yuleisi Zambrano*:
 
@@ -258,7 +258,7 @@ Hola ${c.nombre} 😊, te recordamos tu cita con la *Dra. Yuleisi Zambrano*:
 📍 *Dirección:* Carrera 16 #19-104, Pereira, Risaralda${c.nota ? `\n\n📋 *Nota:* ${c.nota}` : ''}
 
 Por favor confirma tu asistencia respondiendo este mensaje.
-¡Te esperamos con mucho cariño! 🌸
+¡Te esperamos con mucho cariño! 💛
 
 _Odonto Oral · Dra. Yuleisi Zambrano_`;
 }
