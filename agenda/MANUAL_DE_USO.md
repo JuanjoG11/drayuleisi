@@ -29,7 +29,7 @@ Al entrar verás un resumen rápido de tu consultorio:
 2. Completa los datos obligatorios (marcados con `*`):
    - **Datos del paciente:** Nombre completo y número de WhatsApp *(el correo es opcional)*.
    - **Servicio:** Selecciona el **Tratamiento** en la lista (el valor aparece automáticamente). Si deseas, agrega una **Nota clínica** *(opcional)*.
-   - **Fecha y hora:** Elige el día y la hora de la cita.
+   - **Fecha y hora:** Elige el día y la hora de la cita. Puedes escribir la hora exacta a mano (con pasos de 5 minutos) o usar los botones rápidos debajo del campo.
 3. A la derecha (o abajo en celular) verás la **vista previa del mensaje de WhatsApp** que se genera automáticamente.
 4. Elige una opción:
    - **Guardar y enviar WhatsApp:** Guarda la cita y abre WhatsApp con el mensaje listo para enviarlo al paciente.

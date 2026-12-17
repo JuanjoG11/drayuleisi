@@ -73,6 +73,52 @@ const fmtD = str => { if (!str) return '—'; const d = new Date(str+'T12:00:00'
 const fmtDs = str => { if (!str) return '—'; const d = new Date(str+'T12:00:00'); return `${d.getDate()} ${MESES_S[d.getMonth()]} ${d.getFullYear()}`; };
 const todayISO = () => new Date().toISOString().split('T')[0];
 
+/* ══ HORAS ══ */
+/* Guarda la hora como HH:MM (24h) y la muestra como "8:00 AM".
+   Acepta también el formato antiguo "8:00 AM" de citas ya registradas. */
+function horaKey(h) {
+  if (!h) return 24*60;
+  const m24 = h.match(/^(\d{1,2}):(\d{2})$/);
+  if (m24) return (+m24[1])*60 + (+m24[2]);
+  const m12 = h.match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+  if (m12) {
+    let hh = +m12[1] % 12;
+    if (/PM/i.test(m12[3])) hh += 12;
+    return hh*60 + (+m12[2]);
+  }
+  return 24*60;
+}
+function fmtHora(h) {
+  if (!h) return '—';
+  const m24 = h.match(/^(\d{1,2}):(\d{2})$/);
+  if (!m24) return h; /* formato antiguo */
+  let hh = +m24[1];
+  const ap = hh >= 12 ? 'PM' : 'AM';
+  hh = hh % 12 || 12;
+  return `${hh}:${m24[2]} ${ap}`;
+}
+function sortPorHora(a, b) { return horaKey(a.hora) - horaKey(b.hora); }
+
+const HORAS_RAPIDAS = ['08:00','08:30','09:00','09:30','10:00','10:30','11:00','11:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30'];
+function buildHoraChips() {
+  const wrap = $('horaChips'); if (!wrap) return;
+  wrap.innerHTML = '';
+  HORAS_RAPIDAS.forEach(h => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.textContent = fmtHora(h);
+    b.onclick = () => setHora(h);
+    wrap.appendChild(b);
+  });
+}
+function setHora(h) {
+  const i = $('nc_hora'); if (!i) return;
+  i.value = h;
+  document.querySelectorAll('.hora-chips .chip').forEach(c => c.classList.toggle('on', c.textContent === fmtHora(h)));
+  updateReminderPreview();
+}
+
 function toast(msg, type='ok') {
   const el = $('toast');
   el.textContent = msg;
@@ -151,6 +197,7 @@ function init() {
   setDate();
   loadAll();
   buildSvcSelect();
+  buildHoraChips();
   renderPreciosList();
   setInterval(loadAll, 60000);
 }
@@ -242,8 +289,12 @@ function updateReminderPreview() {
 
 // Listeners para actualizar preview en tiempo real
 ['nc_nombre','nc_tel','nc_fecha','nc_hora','nc_nota'].forEach(id => {
-  document.addEventListener('input', e => { if (e.target.id===id) updateReminderPreview(); });
+  document.addEventListener('input', e => { if (e.target.id===id) syncHoraChips(); updateReminderPreview(); });
 });
+function syncHoraChips() {
+  const v = $('nc_hora')?.value;
+  document.querySelectorAll('.hora-chips .chip').forEach(c => c.classList.toggle('on', !!v && c.textContent === fmtHora(v)));
+}
 
 /* ══ CONSTRUIR MENSAJE WA ══ */
 function buildWAMsg(c) {
@@ -253,7 +304,7 @@ Hola ${c.nombre}, te recordamos tu cita con la *Dra. Yuleisi Zambrano*:
 
 • *Tratamiento:* ${c.servicio_nom}
 • *Fecha:* ${fmtD(c.fecha)}
-• *Hora:* ${c.hora}
+• *Hora:* ${fmtHora(c.hora)}
 • *Valor:* ${fmt(c.precio)}
 • *Dirección:* Carrera 16 #19-104, Pereira, Risaralda${c.nota ? `\n\n• *Nota:* ${c.nota}` : ''}
 
@@ -320,7 +371,7 @@ async function guardarYEnviar() {
 function showSaveSuccess(c, sent) {
   const el = $('saveSuccess');
   el.style.display = 'flex';
-  $('ssMsg').textContent = `${c.nombre} · ${c.servicio_nom} · ${fmtDs(c.fecha)} ${c.hora}${sent ? ' · Recordatorio enviado por WhatsApp ✓' : ''}`;
+  $('ssMsg').textContent = `${c.nombre} · ${c.servicio_nom} · ${fmtDs(c.fecha)} ${fmtHora(c.hora)}${sent ? ' · Recordatorio enviado por WhatsApp ✓' : ''}`;
 }
 
 function nuevaCita() {
@@ -328,6 +379,7 @@ function nuevaCita() {
   const sel=$('nc_svc'); if(sel) sel.value='';
   const fi=$('nc_fecha'); if(fi) fi.value='';
   const hi=$('nc_hora'); if(hi) hi.value='';
+  syncHoraChips();
   $('nc_precio_wrap').style.display='none';
   $('saveSuccess').style.display='none';
   $('reminderPreview').innerHTML=`<div class="rp-empty"><i class="fab fa-whatsapp"></i><p>Completa los datos para previsualizar el mensaje</p></div>`;
@@ -346,14 +398,14 @@ function renderDash() {
 
   // Hoy
   const hoy = todayISO();
-  const citasHoy = allCitas.filter(c=>c.fecha===hoy).sort((a,b)=>a.hora>b.hora?1:-1);
+  const citasHoy = allCitas.filter(c=>c.fecha===hoy).sort(sortPorHora);
   const dh = $('dashHoy');
   if (!citasHoy.length) {
     dh.innerHTML = `<div style="color:var(--mt);font-size:.82rem;padding:12px 0"><i class="fas fa-calendar-xmark" style="margin-right:6px;opacity:.4"></i>Sin citas para hoy</div>`;
   } else {
     dh.innerHTML = citasHoy.slice(0,4).map(c=>`
       <div class="dc-item">
-        <div class="dc-hora">${c.hora}</div>
+        <div class="dc-hora">${fmtHora(c.hora)}</div>
         <div class="dc-info">
           <div class="dc-svc">${c.servicio_nom}</div>
           <div class="dc-pac">${c.nombre} · ${c.telefono||''}</div>
@@ -381,7 +433,7 @@ function renderDash() {
 /* ══ HOY ══ */
 function renderHoy() {
   const hoy = todayISO();
-  const list = allCitas.filter(c=>c.fecha===hoy).sort((a,b)=>a.hora>b.hora?1:-1);
+  const list = allCitas.filter(c=>c.fecha===hoy).sort(sortPorHora);
   renderCards('hoyList', list);
 }
 
@@ -420,7 +472,7 @@ function renderCards(elId, list) {
       </div>
       <div class="cc-meta">
         <span class="cc-fecha"><i class="fas fa-calendar"></i>${fmtDs(c.fecha)}</span>
-        <span class="cc-hora"><i class="fas fa-clock"></i>${c.hora||'—'}</span>
+        <span class="cc-hora"><i class="fas fa-clock"></i>${fmtHora(c.hora)}</span>
       </div>
       <div class="cc-bottom">
         <span class="cc-price">${fmt(c.precio)}</span>
@@ -465,7 +517,7 @@ function showDetail(id) {
     <div class="modal-row"><i class="fas fa-tooth"></i><span class="modal-k">Servicio</span><span class="modal-v">${c.servicio_nom}</span></div>
     <div class="modal-row"><i class="fas fa-coins"></i><span class="modal-k">Valor</span><span class="modal-v">${fmt(c.precio)}</span></div>
     <div class="modal-row"><i class="fas fa-calendar"></i><span class="modal-k">Fecha</span><span class="modal-v">${fmtD(c.fecha)}</span></div>
-    <div class="modal-row"><i class="fas fa-clock"></i><span class="modal-k">Hora</span><span class="modal-v">${c.hora||'—'}</span></div>
+    <div class="modal-row"><i class="fas fa-clock"></i><span class="modal-k">Hora</span><span class="modal-v">${fmtHora(c.hora)}</span></div>
     <div class="modal-row"><i class="fas fa-circle-info"></i><span class="modal-k">Estado</span><span class="modal-v">${badgeHtml(c.estado)}</span></div>
     ${c.nota?`<div class="modal-row"><i class="fas fa-comment-medical"></i><span class="modal-k">Nota</span><span class="modal-v">${c.nota}</span></div>`:''}
     <div class="modal-row"><i class="fas fa-clock-rotate-left"></i><span class="modal-k">Registrada</span><span class="modal-v">${new Date(c.created_at).toLocaleString('es-CO')}</span></div>

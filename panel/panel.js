@@ -31,6 +31,30 @@ function fmtDateShort(str) {
   return `${d.getDate()} ${MESES[d.getMonth()]} ${d.getFullYear()}`;
 }
 function todayISO() { return new Date().toISOString().split('T')[0]; }
+
+/* Hora: se guarda como HH:MM (24h); las citas viejas traen "8:00 AM" */
+function horaKey(h) {
+  if (!h) return 24*60;
+  const m24 = h.match(/^(\d{1,2}):(\d{2})$/);
+  if (m24) return (+m24[1])*60 + (+m24[2]);
+  const m12 = h.match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+  if (m12) {
+    let hh = +m12[1] % 12;
+    if (/PM/i.test(m12[3])) hh += 12;
+    return hh*60 + (+m12[2]);
+  }
+  return 24*60;
+}
+function fmtHora(h) {
+  if (!h) return '—';
+  const m24 = h.match(/^(\d{1,2}):(\d{2})$/);
+  if (!m24) return h;
+  let hh = +m24[1];
+  const ap = hh >= 12 ? 'PM' : 'AM';
+  hh = hh % 12 || 12;
+  return `${hh}:${m24[2]} ${ap}`;
+}
+const sortPorHora = (a,b) => horaKey(a.hora) - horaKey(b.hora);
 function weekISO()  {
   const d = new Date();
   d.setDate(d.getDate() - d.getDay()); // domingo
@@ -163,7 +187,7 @@ function badgeHtml(estado) {
 
 /* ══ BOTONES DE ACCIÓN ══ */
 function actionBtns(c) {
-  const wa = `https://wa.me/${c.telefono?.replace(/\D/g,'')}?text=${encodeURIComponent(`Hola ${c.nombre}, te confirmamos tu cita el ${fmtDate(c.fecha)} a las ${c.hora} para ${c.servicio_nom}. ¡Te esperamos! 🦷`)}`;
+  const wa = `https://wa.me/${c.telefono?.replace(/\D/g,'')}?text=${encodeURIComponent(`Hola ${c.nombre}, te confirmamos tu cita el ${fmtDate(c.fecha)} a las ${fmtHora(c.hora)} para ${c.servicio_nom}. ¡Te esperamos! 🦷`)}`;
   let btns = `<button class="act-btn detail" onclick="showDetail(${c.id})"><i class="fas fa-eye"></i></button>`;
   if (c.telefono) btns += `<a class="act-btn wa" href="${wa}" target="_blank"><i class="fab fa-whatsapp"></i></a>`;
   if (c.estado === 'pendiente')  btns += `<button class="act-btn confirm" onclick="updateEstado(${c.id},'confirmada')">Confirmar</button>`;
@@ -187,14 +211,14 @@ function renderDashboard() {
 
   // Citas de hoy en dashboard
   const hoy = todayISO();
-  const citasHoy = allCitas.filter(c => c.fecha === hoy).sort((a,b) => a.hora > b.hora ? 1 : -1);
+  const citasHoy = allCitas.filter(c => c.fecha === hoy).sort(sortPorHora);
   const dh = $('dashHoy');
   if (!citasHoy.length) {
     dh.innerHTML = `<div class="empty-panel"><i class="fas fa-calendar-xmark"></i><p>Sin citas para hoy</p></div>`;
   } else {
     dh.innerHTML = citasHoy.map(c => `
       <div class="mini-item">
-        <div class="mi-hora">${c.hora}</div>
+        <div class="mi-hora">${fmtHora(c.hora)}</div>
         <div class="mi-info">
           <div class="mi-svc">${c.servicio_nom}</div>
           <div class="mi-pac">${c.nombre} · ${c.telefono || ''}</div>
@@ -235,7 +259,7 @@ function renderTabCitas() {
       <td class="td-pac"><strong>${c.nombre}</strong><span>${c.telefono||''}</span></td>
       <td class="td-svc">${c.servicio_nom}</td>
       <td class="td-fecha">${fmtDateShort(c.fecha)}</td>
-      <td class="td-hora">${c.hora||'—'}</td>
+      <td class="td-hora">${fmtHora(c.hora)}</td>
       <td class="td-val">${fmt(c.precio)}</td>
       <td>${badgeHtml(c.estado)}</td>
       <td><div class="td-actions">${actionBtns(c)}</div></td>
@@ -264,7 +288,7 @@ function renderHoy() {
   const hoy = todayISO();
   const now = new Date();
   $('hoyLabel').textContent = `${DIAS_L[now.getDay()]} ${now.getDate()} de ${MESES_L[now.getMonth()]}`;
-  const list = allCitas.filter(c => c.fecha === hoy).sort((a,b) => a.hora > b.hora ? 1:-1);
+  const list = allCitas.filter(c => c.fecha === hoy).sort(sortPorHora);
   renderCitasCards('hoyList', list);
 }
 
@@ -273,7 +297,7 @@ function renderSemana() {
   const { start, end } = weekISO();
   const list = allCitas.filter(c => c.fecha >= start && c.fecha <= end).sort((a,b) => {
     if (a.fecha !== b.fecha) return a.fecha > b.fecha ? 1 : -1;
-    return a.hora > b.hora ? 1 : -1;
+    return horaKey(a.hora) - horaKey(b.hora);
   });
   renderCitasCards('semanaList', list);
 }
@@ -288,7 +312,7 @@ function renderCitasCards(elId, list) {
   el.innerHTML = list.map(c => `
     <div class="cita-card">
       <div class="cc-time">
-        <strong>${c.hora||'—'}</strong>
+        <strong>${fmtHora(c.hora)}</strong>
         <span>${fmtDateShort(c.fecha)}</span>
       </div>
       <div class="cc-div"></div>
@@ -315,7 +339,7 @@ function showDetail(id) {
     <div class="modal-row"><i class="fas fa-tooth"></i><span class="modal-row-k">Servicio</span><span class="modal-row-v">${c.servicio_nom}</span></div>
     <div class="modal-row"><i class="fas fa-coins"></i><span class="modal-row-k">Valor</span><span class="modal-row-v">${fmt(c.precio)}</span></div>
     <div class="modal-row"><i class="fas fa-calendar"></i><span class="modal-row-k">Fecha</span><span class="modal-row-v">${fmtDate(c.fecha)}</span></div>
-    <div class="modal-row"><i class="fas fa-clock"></i><span class="modal-row-k">Hora</span><span class="modal-row-v">${c.hora||'—'}</span></div>
+    <div class="modal-row"><i class="fas fa-clock"></i><span class="modal-row-k">Hora</span><span class="modal-row-v">${fmtHora(c.hora)}</span></div>
     <div class="modal-row"><i class="fas fa-circle-info"></i><span class="modal-row-k">Estado</span><span class="modal-row-v">${badgeHtml(c.estado)}</span></div>
     ${c.nota ? `<div class="modal-row"><i class="fas fa-comment-medical"></i><span class="modal-row-k">Nota</span><span class="modal-row-v">${c.nota}</span></div>` : ''}
     <div class="modal-row"><i class="fas fa-clock-rotate-left"></i><span class="modal-row-k">Creada</span><span class="modal-row-v">${new Date(c.created_at).toLocaleString('es-CO')}</span></div>
@@ -323,7 +347,7 @@ function showDetail(id) {
       ${c.estado==='pendiente'  ? `<button class="act-btn confirm" onclick="updateEstado(${c.id},'confirmada');closeModal()">Confirmar</button>` : ''}
       ${c.estado==='confirmada' ? `<button class="act-btn complete" onclick="updateEstado(${c.id},'completada');closeModal()">Marcar completada</button>` : ''}
       ${c.estado!=='cancelada'&&c.estado!=='completada' ? `<button class="act-btn cancel" onclick="updateEstado(${c.id},'cancelada');closeModal()">Cancelar cita</button>` : ''}
-      ${c.telefono ? `<a class="act-btn wa" href="https://wa.me/${c.telefono.replace(/\D/g,'')}?text=${encodeURIComponent('Hola '+c.nombre+', confirmamos tu cita el '+fmtDate(c.fecha)+' a las '+c.hora+' para '+c.servicio_nom+'. ¡Te esperamos! 🦷✨')}" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>` : ''}
+      ${c.telefono ? `<a class="act-btn wa" href="https://wa.me/${c.telefono.replace(/\D/g,'')}?text=${encodeURIComponent('Hola '+c.nombre+', confirmamos tu cita el '+fmtDate(c.fecha)+' a las '+fmtHora(c.hora)+' para '+c.servicio_nom+'. ¡Te esperamos! 🦷✨')}" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>` : ''}
     </div>`;
   $('modalOverlay').classList.add('show');
 }
