@@ -497,10 +497,10 @@ function renderCal() {
     }
 
     const citas = porFecha[fecha] || [];
-    const chips = citas.slice(0,3).map(c =>
+    const chips = citas.map(c =>
       `<span class="cal-chip ${c.estado}" onclick="event.stopPropagation();showDetail(${c.id})">${fmtHora(c.hora)} ${c.nombre}</span>`
     ).join('');
-    const mas = citas.length > 3 ? `<span class="cal-mas">+${citas.length-3} más</span>` : '';
+    const mas = '';
 
     html += `
       <div class="cal-cell${otra?' other':''}${fecha===hoy?' today':''}${fecha===calSel?' sel':''}" onclick="calSelect('${fecha}')">
