@@ -65,7 +65,7 @@
       <button class="sb-link active" data-view="dash"    onclick="gv('dash')">   <i class="fas fa-chart-line"></i>         Dashboard  </button>
       <button class="sb-link"        data-view="nueva"   onclick="gv('nueva')">  <i class="fas fa-calendar-plus"></i>      Nueva cita </button>
       <button class="sb-link"        data-view="hoy"     onclick="gv('hoy')">    <i class="fas fa-sun"></i>                Hoy        </button>
-      <button class="sb-link"        data-view="citas"   onclick="gv('citas')">  <i class="fas fa-calendar-check"></i>     Todas      </button>
+      <button class="sb-link"        data-view="citas"   onclick="gv('citas')">  <i class="fas fa-calendar-days"></i>      Calendario</button>
       <button class="sb-link"        data-view="precios" onclick="gv('precios')"><i class="fas fa-list-ul"></i>            Servicios  </button>
     </nav>
     <div class="sb-footer">
@@ -111,7 +111,7 @@
         <button class="mnd-link" onclick="gv('dash');closeMobileMenu()">   <i class="fas fa-chart-line"></i>    Dashboard  </button>
         <button class="mnd-link" onclick="gv('nueva');closeMobileMenu()">  <i class="fas fa-calendar-plus"></i> Nueva cita </button>
         <button class="mnd-link" onclick="gv('hoy');closeMobileMenu()">    <i class="fas fa-sun"></i>           Hoy        </button>
-        <button class="mnd-link" onclick="gv('citas');closeMobileMenu()">  <i class="fas fa-calendar-check"></i>Todas      </button>
+        <button class="mnd-link" onclick="gv('citas');closeMobileMenu()">  <i class="fas fa-calendar-days"></i>Calendario</button>
         <button class="mnd-link" onclick="gv('precios');closeMobileMenu()"><i class="fas fa-list-ul"></i>       Servicios  </button>
       </nav>
       <div class="mnd-footer">
@@ -265,31 +265,35 @@
       <div id="hoyList" class="citas-list"></div>
     </div>
 
-    <!-- ══ TODAS LAS CITAS ══ -->
+    <!-- ══ CALENDARIO ══ -->
     <div class="view" id="view-citas">
       <div class="view-toolbar">
         <div>
-          <h3 class="vt">Todas las citas</h3>
+          <h3 class="vt">Calendario</h3>
           <p class="vt-sub" id="citasCount"></p>
         </div>
         <button class="btn-nueva-sm" onclick="gv('nueva')">
           <i class="fas fa-plus"></i> Nueva cita
         </button>
       </div>
-      <div class="filters-bar">
-        <div class="search-box">
-          <i class="fas fa-search"></i>
-          <input type="text" placeholder="Buscar paciente, servicio…" oninput="filterCitas(this.value)"/>
+      <div class="cal-card">
+        <div class="cal-head">
+          <button class="cal-nav" onclick="calMove(-1)"><i class="fas fa-chevron-left"></i></button>
+          <div class="cal-title" id="calTitle"></div>
+          <div class="cal-head-r">
+            <button class="cal-today" onclick="calIrHoy()">Hoy</button>
+            <button class="cal-nav" onclick="calMove(1)"><i class="fas fa-chevron-right"></i></button>
+          </div>
         </div>
-        <select class="filter-sel" onchange="filterEstado(this.value)">
-          <option value="">Todos los estados</option>
-          <option value="pendiente">Pendiente</option>
-          <option value="confirmada">Confirmada</option>
-          <option value="completada">Completada</option>
-          <option value="cancelada">Cancelada</option>
-        </select>
+        <div class="cal-dows">
+          <span>Dom</span><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
       </div>
-      <div id="citasList" class="citas-list"></div>
+      <div class="cal-day" id="calDayBox" style="display:none">
+        <div class="cal-day-title" id="calDayTitle"></div>
+        <div id="calDayList" class="citas-list"></div>
+      </div>
     </div>
 
     <!-- ══ SERVICIOS / PRECIOS ══ -->

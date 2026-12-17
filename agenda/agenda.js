@@ -172,10 +172,10 @@ function gv(name) {
   document.querySelectorAll('.sb-link').forEach(l=>l.classList.remove('active'));
   document.querySelector(`[data-view="${name}"]`)?.classList.add('active');
   $('view-'+name).classList.add('active');
-  const titles = {dash:'Dashboard',nueva:'Nueva cita',hoy:'Agenda de hoy',citas:'Todas las citas',precios:'Servicios & Tarifas'};
+  const titles = {dash:'Dashboard',nueva:'Nueva cita',hoy:'Agenda de hoy',citas:'Calendario',precios:'Servicios & Tarifas'};
   $('topbarTitle').textContent = titles[name]||name;
   if (name==='hoy')   renderHoy();
-  if (name==='citas') renderCitasList();
+  if (name==='citas') renderCal();
   if (name==='dash')  renderDash();
   document.getElementById('mainArea')?.scrollTo({top:0,behavior:'smooth'});
 }
@@ -218,6 +218,8 @@ async function loadAll() {
     renderDash();
     renderHoy();
     renderCitasList();
+    renderCal();
+    renderCalDay();
   } catch(e) { toast('Sin conexión — datos no actualizados', 'warn'); }
 }
 
@@ -440,7 +442,86 @@ function renderHoy() {
 /* ══ TODAS LAS CITAS ══ */
 function renderCitasList() {
   $('citasCount').textContent = `${filteredCitas.length} cita${filteredCitas.length!==1?'s':''}`;
-  renderCards('citasList', filteredCitas);
+}
+
+/* ══ CALENDARIO ══ */
+let calY = new Date().getFullYear();
+let calM = new Date().getMonth();
+let calSel = null; /* fecha ISO seleccionada */
+
+const iso = (y,m,d) => `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+
+function calMove(delta) {
+  calM += delta;
+  if (calM < 0) { calM = 11; calY--; }
+  if (calM > 11) { calM = 0; calY++; }
+  calSel = null;
+  renderCal();
+  renderCalDay();
+}
+function calIrHoy() {
+  const d = new Date();
+  calY = d.getFullYear(); calM = d.getMonth(); calSel = null;
+  renderCal();
+  renderCalDay();
+  calSelect(todayISO());
+}
+function renderCal() {
+  renderCitasList();
+  const grid = $('calGrid'); if (!grid) return;
+  $('calTitle').textContent = `${MESES[calM]} ${calY}`;
+
+  const porFecha = {};
+  allCitas.forEach(c => { (porFecha[c.fecha] = porFecha[c.fecha] || []).push(c); });
+  Object.values(porFecha).forEach(l => l.sort(sortPorHora));
+
+  const hoy = todayISO();
+  const primero = new Date(calY, calM, 1).getDay(); /* 0=domingo */
+  const diasMes = new Date(calY, calM+1, 0).getDate();
+  const prevMes = new Date(calY, calM, 0).getDate();
+
+  let html = '';
+  for (let i = 0; i < 42; i++) {
+    const dow = i % 7;
+    let dNum, fecha, otra = false;
+    if (i < primero)            { dNum = prevMes - primero + 1 + i; otra = true; }
+    else if (i < primero + diasMes) { dNum = i - primero + 1; }
+    else                        { dNum = i - primero - diasMes + 1; otra = true; }
+
+    if (otra) {
+      const pm = calM + (i < primero ? -1 : 1);
+      const py = calY + (pm < 0 ? -1 : pm > 11 ? 1 : 0);
+      fecha = iso(py, ((pm+12)%12), dNum);
+    } else {
+      fecha = iso(calY, calM, dNum);
+    }
+
+    const citas = porFecha[fecha] || [];
+    const chips = citas.slice(0,3).map(c =>
+      `<span class="cal-chip ${c.estado}" onclick="event.stopPropagation();showDetail(${c.id})">${fmtHora(c.hora)} ${c.nombre}</span>`
+    ).join('');
+    const mas = citas.length > 3 ? `<span class="cal-mas">+${citas.length-3} más</span>` : '';
+
+    html += `
+      <div class="cal-cell${otra?' other':''}${fecha===hoy?' today':''}${fecha===calSel?' sel':''}" onclick="calSelect('${fecha}')">
+        <div class="cal-num">${dNum}</div>
+        ${chips}${mas}
+      </div>`;
+  }
+  grid.innerHTML = html;
+}
+function calSelect(fecha) {
+  calSel = fecha;
+  renderCal();
+  renderCalDay();
+}
+function renderCalDay() {
+  const box = $('calDayBox'); if (!box) return;
+  if (!calSel) { box.style.display = 'none'; return; }
+  box.style.display = 'block';
+  $('calDayTitle').textContent = fmtD(calSel);
+  const list = allCitas.filter(c => c.fecha === calSel).sort(sortPorHora);
+  renderCards('calDayList', list);
 }
 function filterCitas(q) { filterQ=q.toLowerCase().trim(); applyFilters(); }
 function filterEstado(est) { filterEst=est; applyFilters(); }
